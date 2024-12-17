@@ -2,6 +2,8 @@ The Perforce Town Hall today (see [recording](https://puppet.com/url/to/come)) m
 
 We reconvened afterwards and determined that a hard fork, while undesirable, is necessary. This page is intended to be a working doc detailing current status and steps remaining to get the project off the ground. As we work through these initial tasks, they'll evolve to meet needs and once we get to a more stable state (such as a project & org name!) they'll move to more traditional project management progress tracking tools.
 
+See https://github.com/OpenPuppetProject/planning/discussions/11 for conversation about setting the proper narrative about what's happening.
+
 1. Choose a name
 
    Perforce is unwilling to grant us a license to use the wordmark `puppet`. According to the Linux Foundation, this means that we have to (best effort) scrub every user visible use of the name from the project. This includes paths and binary names, etc. Chime in with your ideas on [the relevant thread](https://github.com/OpenPuppetProject/planning/discussions/9). 
