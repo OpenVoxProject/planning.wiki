@@ -10,6 +10,7 @@ If we were to take this on then it would mean:
 * Cloning *this list of repositories* (coming soon) to the `voxpupuli` namespace and tagging them with a `communityfork` label for filtering purposes. (we'll rename the label once we have a project name selected)
 * Extending our governance docs to include fork governance
 * Establishing a language steering committee
+* Establishing a more complete security group and response protocol
 * Refactoring all cloned repos to use consistent community health docs like contribution guide and code of conduct. Possibly updating ours as needed.
 * Create a home for the project on the website
 
