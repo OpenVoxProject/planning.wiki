@@ -1,0 +1,20 @@
+The community has collectively determined that the fork is inevitable. There are many open questions about the project, but the first big question is how it's homed. After that decision, we can finalize the name choice. The two major proposals are
+
+1. Do the work to create some kind of new entity, whether it's a standalone org or joining the Linux Foundation or the like. This will require a hefty amount of startup work and ongoing administrative overhead.
+2. Adopt it under Vox Pupuli and level up this organization to meet the new needs. This will also require both startup and ongoing admin work but not as much. And since the overlap between the projects is large, much of it will be shared.
+
+This poll is whether we should choose option 2 and adopt the new fork into Vox Pupuli.
+
+If we were to take this on then it would mean:
+
+* Cloning this list of repositories to the `voxpupuli` namespace and tagging them with a `communityfork` label for filtering purposes. (we'll rename the label once we have a project name selected)
+* Extending our governance docs to include fork governance
+* Establishing a language steering committee
+* Refactoring all cloned repos to use consistent community health docs like contribution guide and code of conduct. Possibly updating ours as needed.
+* Create a home for the project on the website
+
+Please vote by reacting to this issue. Feel free to discuss below, but the reaction is how the decision will be tracked.
+
+* 👍 Yes, let's adopt
+* 👎 No, let's do something else
+* 🚀 Let's go all in and adopt Bolt too!
