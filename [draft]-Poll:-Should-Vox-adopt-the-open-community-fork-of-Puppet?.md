@@ -14,6 +14,8 @@ If we were to take this on then it would mean:
 * Refactoring all cloned repos to use consistent community health docs like contribution guide and code of conduct. Possibly updating ours as needed.
 * Create a home for the project on the website
 
+🔔 For clarity: this proposal in no way would require any more effort or involvement from Vox Pupuli members other than the PMC and anyone who steps up to a new position. You will have opportunities for more involvement, but it is completely up to you whether you want to participate.
+
 Please vote by reacting to this issue. Feel free to discuss below, but the reaction is how the decision will be tracked.
 
 * 👍 Yes, let's adopt
