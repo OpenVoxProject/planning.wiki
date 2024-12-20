@@ -20,6 +20,7 @@ See https://github.com/OpenPuppetProject/planning/discussions/11 for conversatio
    * @binford2k
    * @zipkid
    * @genebean
+   * @yakatz
    * ... you?
 
    Longer term, this group of people is working on a [governance structure](https://github.com/OpenPuppetProject/governance), initially borrowed from Vox Pupuli. We originally decided that we should keep the two projects separated so that we didn't add too much overhead to Vox's workflow. But over time, it's entirely conceivable that they may grow together.
