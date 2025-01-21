@@ -1,3 +1,11 @@
+## Metadata:
+
+* Fund: [NGI0 Commons Fund](https://nlnet.nl/commonsfund/)
+* Amount requested: €50k
+* Project: OpenVox, a community maintained implementation of the Puppet configuration management language
+* Website: https://voxpupuli.org/openvox/
+
+
 ## Abstract: Can you explain the whole project and its expected outcome(s).
 
 Vox Pupuli was founded in 2014 as a collective of Puppet module, tooling and documentation authors, all working together to ensure a strong ecosystem and continued development on the code we maintain. Today, the community has grown to 218 members and maintains an impressive 335 repositories.
