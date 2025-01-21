@@ -49,9 +49,12 @@ There are other communities with a focus on configuration management. For exampl
 
 ## What are significant technical challenges you expect to solve during the project, if any?
 
-Since a decade we aim to provide fast feedback to our developers. This means that we're trying to provide CI pipelines for the different tools. The goal is that the pipelines provide a good coverage and fast feedback. This requires a significant amount of CPU resources. We get some of this sponsored. But it would help a lot if we could buy more resources.
+We will be unraveling and simplifying a fairly complex stack. Along the way, we may have to reimplement components and abstraction layers. We will need to rebuild the testing and packaging pipeline that's currently optimized for the legacy Clojure products.
 
-At the moment Vox Pupuli is a group with 218 people. While this is a big group, all of those people participate in their spare free time. This makes it hard to plan because we don't know how much time people can invest in the near future. With the adoption of Facter/Puppet/Puppetserver/Puppetdb we need to build many new pipelines for packaging those tools. With proper funding we could pay some of our members part-time. This would result in apt/rpm repositories with a secure supply chain for all of our users.
+It is very important to us to to provide fast feedback to our developers, since this lowers the friction required to contribute. For more than a decade, this has been one of our top priorities. Now as we transition into a fully open source model with the OpenVox fork, a solid CI pipeline is critical to our success. The developer on this project will need to help create the appropriate pipelines for the newly reshaped project.
+
+At the moment Vox Pupuli is a group with 218 people. While this is a big group, most of those people participate in their unpredictable spare free time. This makes planning a roadmap difficult, even more so before we get the solid CI pipeline providing timely feedback. A funded developer for the project would help us get to the point where we can execute regularly, and free up other sponsorship dollars to help fund others to staff the security team and improve the supply chain.
+
 
 ## Describe the ecosystem of the project, and how you will engage with relevant actors and promote the outcomes?
 
