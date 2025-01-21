@@ -32,7 +32,7 @@ We intend to hire an experienced developer who is proficient in Puppet, Clojure,
 The OpenVox project is currently receiving corporate sponsorship from [Overlook InfraTech](https://overlookinfratech.com) in the amount of two full time developers working on the project.
 
 The greater Vox Pupuli organization is receiving sponsors in the form of financial aid, or access to infrastructure components. 
-The budget is available at this URL: [Vox Pupuli Budget](https://opencollective.com/vox-pupuli#category-BUDGET).  
+The budget is available at this URL: [Vox Pupuli Budget](https://opencollective.com/vox-pupuli#category-BUDGET). [betadots GmbH](https://www.betadots.de/) is also sponsoring development time from their engineers to Vox Pupuli.
 
 So far Vox Pupuli received 11,409.01USD in almost two years. The majority was from a one-time contribution from Microsoft, 8,000USD, with a list of all bigger sponsors here: [Vox Pupuli sponsoring](https://voxpupuli.org/sponsoring/), and summarized as follows (alphabetically sorted).  
 
