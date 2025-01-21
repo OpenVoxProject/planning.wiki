@@ -8,7 +8,7 @@
 
 ## Abstract: Can you explain the whole project and its expected outcome(s).
 
-Vox Pupuli was founded in 2014 as a collective of Puppet module, tooling and documentation authors, all working together to ensure a strong ecosystem and continued development on the code we maintain. Today, the community has grown to 218 members and maintains an impressive 335 repositories.
+Vox Pupuli was founded in 2014 as a collective of Puppet module, tooling and documentation authors, all working together to ensure a strong ecosystem and continued development on the code we maintain. Today, the community has grown to 218 members and maintains an impressive 307 repositories.
 
 As we enter the new year, we face significant challenges. Perforce, the owner of Puppet since April 2022, has announced plans to discontinue publicly available binary packages and cease public development of the software’s source code. In response, Vox Pupuli has forked into [OpenVox](https://voxpupuli.org/openvox/), a community maintained implementation of the Puppet language and features. Because our intent is to maintain a cohesive ecosystem, we are also founding a Puppet Language Steering Committee which Perforce has agreed to participate in.
 
