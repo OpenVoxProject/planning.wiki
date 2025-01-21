@@ -34,7 +34,7 @@ The OpenVox project is currently receiving corporate sponsorship from [Overlook 
 The greater Vox Pupuli organization is receiving sponsors in the form of financial aid, or access to infrastructure components. 
 The budget is available at this URL: [Vox Pupuli Budget](https://opencollective.com/vox-pupuli#category-BUDGET).  
 
-So far Vox Pupuli received 11,409.01USD in almost two years. The majority was from a one-time contribution from Microsoft, 8,000USD, with a full list sponsors here: [Vox Pupuli sponsoring](https://voxpupuli.org/sponsoring/), and summarized as follows (alphabetically sorted).  
+So far Vox Pupuli received 11,409.01USD in almost two years. The majority was from a one-time contribution from Microsoft, 8,000USD, with a list of all bigger sponsors here: [Vox Pupuli sponsoring](https://voxpupuli.org/sponsoring/), and summarized as follows (alphabetically sorted).  
 
 - Babiel Gmbh
 - betadots Gmbh
@@ -49,6 +49,8 @@ So far Vox Pupuli received 11,409.01USD in almost two years. The majority was fr
 - Microsoft
 - Puppet
 - Xyntion 
+
+In total there are 22 current sponsors with a monthly donation and 6 previous or one-time sponsors.
 
 ## Compare your own project with existing or historical efforts.
 
