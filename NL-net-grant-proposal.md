@@ -52,18 +52,18 @@ So far Vox Pupuli received 11,409.01USD in almost two years. The majority was fr
 
 ## Compare your own project with existing or historical efforts.
 
-There are other communities with a focus on configuration management. For example Ansible, Salt, and Chef. None of them were able to establish a big and healthy community with a continuous growth the way that Puppet did. Some people from those organisation reached out to us in the past and we discussed how successful community leadership works. I think the Vox Pupuli GitHub statistics, and the fact that we're now the upstream for Facter/Puppet/Puppetserver/Puppetdb proves that Vox Pupuli is a healthy community. 
+There are other communities with a focus on configuration management. For example Ansible, Salt, and Chef. None of them were able to establish a big and healthy community with a continuous growth the way that Puppet did. Some people from those organisations reached out to us in the past and we discussed how successful community leadership works. The Vox Pupuli GitHub statistics, and the fact that we're now the upstream for Facter/Puppet/Puppetserver/Puppetdb proves that Vox Pupuli is a healthy community. 
 
 
 ## What are significant technical challenges you expect to solve during the project, if any?
 
 We will be unraveling and simplifying a fairly complex stack. Along the way, we may have to reimplement components and abstraction layers. We will need to rebuild the testing and packaging pipeline that's currently optimized for the legacy Clojure products.
 
-It is very important to us to to provide fast feedback to our developers, since this lowers the friction required to contribute. For more than a decade, this has been one of our top priorities. Now as we transition into a fully open source model with the OpenVox fork, a solid CI pipeline is critical to our success. The developer on this project will need to help create the appropriate pipelines for the newly reshaped project.
+It is very important to us to provide fast feedback to our developers, since this lowers the friction required to contribute. For more than a decade, this has been one of our top priorities. Now as we transition into a fully open source model with the OpenVox fork, a solid CI pipeline is critical to our success. The developer on this project will need to help create the appropriate pipelines for the newly reshaped project.
 
-At the moment Vox Pupuli is a group with 218 people. While this is a big group, most of those people participate in their unpredictable spare free time. This makes planning a roadmap difficult, even more so before we get the solid CI pipeline providing timely feedback. A funded developer for the project would help us get to the point where we can execute regularly, and free up other sponsorship dollars to help fund others to staff the security team and improve the supply chain.
+At the moment, Vox Pupuli is a group with 218 people. While this is a big group, most of those people participate in their unpredictable spare free time. This makes planning a roadmap difficult, and even more so before we get a solid CI pipeline providing timely feedback. A funded developer for the project would help us get to the point where we can execute regularly, and free up other sponsorship dollars to help fund staffing the security team and improve the supply chain.
 
 
 ## Describe the ecosystem of the project, and how you will engage with relevant actors and promote the outcomes?
 
-Vox Pupuli has different communication channels. For example a mailing list, IRC and slack. This provides different options for people to interact with Vox Pupuli. We use those channels to provide help and guidance for our users. The same channels are used for our "internal" development. So users can get an impression on how Vox Pupuli works and how active it is. We also visit a variety of conferences to talk about Vox Pupuli. There are also different companies that sponsor Vox Pupuli and provide commercial support for our tools.
+Vox Pupuli has different communication channels. For example a mailing list, IRC, and Slack. This provides different options for people to interact with Vox Pupuli. We use those channels to provide help and guidance for our users. The same channels are used for our "internal" development. So users can get an impression on how Vox Pupuli works and how active it is. We also visit a variety of conferences to talk about Vox Pupuli. There are also different companies that sponsor Vox Pupuli and provide commercial support for our tools.
