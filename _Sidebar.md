@@ -5,3 +5,4 @@
 
 ### Technical
 * [Technical Steering](https://github.com/OpenVoxProject/planning/wiki/OpenVox-Technical-Steering)
+* [How OpenVox builds work](https://github.com/OpenVoxProject/build-pipeline/blob/main/CONTRIBUTING.md)
