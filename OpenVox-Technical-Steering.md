@@ -1,0 +1,1 @@
+This will be the start of where we add documentation for the technical parts of building and maintaining OpenVox. For now, [the contributors guide](https://github.com/OpenVoxProject/build-pipeline/blob/main/CONTRIBUTING.md) has most of the details, but we'll move that over here soon.  For new things, please add them in this location instead.
