@@ -168,7 +168,7 @@ The first Config. Mgmt. Camp was called Puppet Camp.
   - it could, with a tiny bit of creativity, replace r10k
   - it is built with [Choria App Builder](https://github.com/choria-io/appbuilder)
 
-## Community talk by David Sandilands
+### Community talk by David Sandilands
 
 - we chan't change the past
 - we make the future
@@ -178,21 +178,21 @@ The first Config. Mgmt. Camp was called Puppet Camp.
 - He's trying to get a Puppet Community Events calendar published by the end of Q2 that states where Perforce will have a Puppet presence over the next ~ year
 - David then gave away a few copies of his book on Puppet 8
 
-## Making the Community Day a hybrid event next year
+### Making the Community Day a hybrid event next year
 
 [Betadots](https://www.betadots.de/) is going to sponsor, at a minimum, recording of the community day next year by professionals and, ideally, making it a hybrid event where remote people can participate as well
 
-## Follow up by Alessandro Franceschi
+### Follow up by Alessandro Franceschi
 
 - Alessandro had a quick chat to follow up on some things from his presentation the day before with a focus on the future of Tiny Puppet and its data driven model.
 - he has a newer version that is mostly done, but not yet released
 - outcome was that he should open a discussion post in GitHub
 
-## Module release prep via CI
+### Module release prep via CI
 
 Vox Pupuli modules can now do all their release prep via CI thanks to a new GitHub Action
 
-## Charlie Sharpsteen on MITMProxy
+### Charlie Sharpsteen on MITMProxy
 
 - [Inspecting Puppet Traffic with MITMProxy](https://gist.github.com/Sharpie/3add247bd45a9530c66710a8abf3053d)
 - installable via pip3
@@ -204,13 +204,13 @@ Vox Pupuli modules can now do all their release prep via CI thanks to a new GitH
 - it can intercept things part way through to see what happens when a request hangs, for example
 - unlike tcpdump, it takes care of all the unwrapping of the request so you can see what is going on by having access to the cert and key of the system being proxied
 
-## Language Server Steering Committee
+### Language Server Steering Committee
 
 - Will define a spec for the language
 - Perforce and OpenVox will each have implementations of the spec
 - Will initially contain 7 members representative of the community
 
-## Security Team bootstrapping
+### Security Team bootstrapping
 
 I talked about where we are:
 
