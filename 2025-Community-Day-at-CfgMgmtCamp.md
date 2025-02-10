@@ -194,7 +194,7 @@ Vox Pupuli modules can now do all their release prep via CI thanks to a new GitH
 
 ## Charlie Sharpsteen on MITMProxy
 
-- [Inspecting Puppet Traffic with MITMProxy](https://gist.github.com/Sharpie/3add247bd45a9530c66710a8abf3053d_
+- [Inspecting Puppet Traffic with MITMProxy](https://gist.github.com/Sharpie/3add247bd45a9530c66710a8abf3053d)
 - installable via pip3
 - suggested running as a different user
 - utilizes systemd-run
