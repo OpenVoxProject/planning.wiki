@@ -1,0 +1,82 @@
+A project is made successful by the amazing people involved. This page documents some of the major roles that make up the OpenVox project and the people in these roles.
+
+Some roles are not currently filled, and for those we invite you to learn about the [[application process|Open Volunteer Roles]].
+
+| Role                                                        | Responsibilities                    | Lead                     |
+| ----------------------------------------------------------- | ----------------------------------- | ------------------------ |
+| [Evangelists](#evangelists).                                | Attract contributors to the project |                          |
+| [Security Team Lead](#security-team-lead)                   | Oversee security response protocol  |                          |
+| [Release Engineering Lead](#release-engineering-lead)       | Manage & operate release pipelines  |                          |
+| [Infrastructure Team Lead](#infrastructure-team-lead)       | Manage & coordinate infra needs     | Gene Liverman: @genebean |
+| [OpenVox Core Framework Lead](#openvox-core-framework-lead) | Maintain core ruby project          |                          |
+| [OpenVox Server Lead](#openvox-server-lead)                 | Maintain Clojure server project     |                          |
+| [OpenVox Database Lead](#openvox-database-lead)             | Maintain openvoxdb                  |                          |
+
+
+***
+
+## Evangelists
+
+One of our big challenges is and will continue to be awareness and attracting participation. People looking at an open source project don't always understand that they're actively invited to participate and that whatever skillset they have will be happily welcomed. The role of evangelism here is to attract these people and to help get them contributing.
+
+This role will benefit from technical expertise, but does not require it. For example having hacked on Puppet core or extensions might help you connect with developers you're trying to engage. Far more important is the ability to connect with people and to write reasonably well.
+
+Duties:
+
+* Outreach according to your time and skills. This could include things like:
+    * social media engagement
+    * speaking at conferences
+    * coordinating meetups
+    * hosting a podcast or twitch stream
+    * writing press releases
+* Onboarding materials and processes
+* Tutorials and other developer enablement
+* Documentation on wiki & web
+* Own this and the application wiki pages ;-)
+
+
+## Security Team Lead
+
+In order to ensure the security of our users, we will need a more robust security response protocol. The person in this role will oversee and maintain this protocol. That doesn't mean 24x7 availability to respond personally to every security report. It means coordinating a team that can make that guarantee.
+
+Duties:
+
+* oversee the security response protocol
+* update and improve protocol as needed
+
+## Release Engineering Lead
+
+Nick's been doing a bang-up job, but it's time for someone else to take over.
+
+Duties:
+
+* ...
+
+
+## OpenVox Core Framework Lead
+
+This person is responsible for leading the development of core OpenVox features. Because of the way Puppet was originally architected, agent and compiler and server features are all commingled into the single [puppet](http://github.com/openvoxproject/puppet) repository.
+
+Duties:
+
+* Ruby development
+
+
+## OpenVox Server Lead
+
+This person is responsible for leading the development of OpenVox Server features. Because of the way Puppet was originally architected, is commingled into the single [puppet](http://github.com/openvoxproject/puppet) repository and the [openvox-server ](http://github.com/openvoxproject/openvox-server) project wraps around it.
+
+Duties:
+
+* Ruby, jRuby, and Clojure development
+* JVM maintenance
+
+
+## OpenVox Database Lead
+
+This person is responsible for leading the development of OpenVox Database features.
+
+Duties:
+
+Clojure development
+JVM maintenance
