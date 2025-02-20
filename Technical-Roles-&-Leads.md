@@ -4,7 +4,7 @@ Some roles are not currently filled, and for those we invite you to learn about 
 
 | Role                                                        | Responsibilities                    | Lead                     |
 | ----------------------------------------------------------- | ----------------------------------- | ------------------------ |
-| [Evangelists](#evangelists).                                | Attract contributors to the project |                          |
+| [Evangelists](#evangelists)                                 | Attract contributors to the project |                          |
 | [Security Team Lead](#security-team-lead)                   | Oversee security response protocol  |                          |
 | [Release Engineering Lead](#release-engineering-lead)       | Manage & operate release pipelines  |                          |
 | [Infrastructure Team Lead](#infrastructure-team-lead)       | Manage & coordinate infra needs     | Gene Liverman: @genebean |
@@ -44,9 +44,19 @@ Duties:
 * oversee the security response protocol
 * update and improve protocol as needed
 
+
 ## Release Engineering Lead
 
 Nick's been doing a bang-up job, but it's time for someone else to take over.
+
+Duties:
+
+* ...
+
+
+## Infrastructure Team Lead
+
+A project of this magnitude has a lot of moving parts in our infrastructure. We've got mirrors, and CI hardware, and webhooks, and mail, and more. Someone's got to keep track of it all!
 
 Duties:
 
