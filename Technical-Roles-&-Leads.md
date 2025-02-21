@@ -41,8 +41,10 @@ In order to ensure the security of our users, we will need a more robust securit
 
 Duties:
 
-* oversee the security response protocol
-* update and improve protocol as needed
+* Oversee the security response protocol
+* Update and improve protocol as needed
+* Evaluate CVEs in dependencies for applicability to OpenVox
+* Notify engineering leads of CVEs in dependencies
 
 
 ## Release Engineering Lead
@@ -51,16 +53,23 @@ Nick's been doing a bang-up job, but it's time for someone else to take over.
 
 Duties:
 
-* ...
+* Maintain and evolve the OpenVox build system
+** Vanagon, Ezbake, GitHub actions
+* Maintain system for signing packages
+* Perform releases of openvox-agent, openvox-server, and openvoxdb as needed
 
 
 ## Infrastructure Team Lead
 
 A project of this magnitude has a lot of moving parts in our infrastructure. We've got mirrors, and CI hardware, and webhooks, and mail, and more. Someone's got to keep track of it all!
 
-Duties:
+Duties include (but not limited to):
 
-* ...
+* Maintain the GitHub OpenVoxProject org
+* Work with OSU OSL on maintaining the S3 buckets
+* Maintain testing infrastructure (VMs, cloud hosts)
+* Work with mirror providers
+* Ensure proper backups of all important bits
 
 
 ## OpenVox Core Framework Lead
@@ -70,6 +79,10 @@ This person is responsible for leading the development of core OpenVox features.
 Duties:
 
 * Ruby development
+* OpenVox agent/compiler architect when we want to add new features
+* PR reviews
+* Preparing openvox-agent for release before handing off to RE lead
+* Participate in language steering committee
 
 
 ## OpenVox Server Lead
@@ -78,15 +91,22 @@ This person is responsible for leading the development of OpenVox Server feature
 
 Duties:
 
-* Ruby, jRuby, and Clojure development
+* Ruby, JRuby, and Clojure development
 * JVM maintenance
+* OpenVox server architect when we want to add new features
+* PR reviews
+* Preparing openvox-server for release before handing off to RE lead
+* Participate in language steering committee (somewhat optional)
 
 
 ## OpenVox Database Lead
 
-This person is responsible for leading the development of OpenVox Database features.
+This person is responsible for leading the development of OpenVoxDB features.
 
 Duties:
 
-Clojure development
-JVM maintenance
+* Clojure development
+* JVM maintenance
+* OpenVoxDB architect when we want to add new features
+* PR reviews
+* Preparing openvoxdb for release before handing off to RE lead
