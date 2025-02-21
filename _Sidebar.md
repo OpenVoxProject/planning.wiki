@@ -5,9 +5,19 @@
 * [[Technical Roles & Leads]]
 * [Apply for open volunteer roles](https://github.com/OpenVoxProject/planning/wiki/Open-Volunteer-Roles)
 
+
 ### Technical
 * [Technical Steering](https://github.com/OpenVoxProject/planning/wiki/OpenVox-Technical-Steering)
 * [How OpenVox builds work](https://github.com/OpenVoxProject/build-pipeline/blob/main/CONTRIBUTING.md)
+
+
+### Special Interest Groups [SIG]
+See the [[SIG process]] if you'd like to run a SIG.
+* [[{SIG} Evangelism]]
+* [[{SIG} Security Team]]
+* [[{SIG} Release Engineering]]
+* [[{SIG} Infrastructure]]
+
 
 ### Top-level Issues
 Create sub-issues on these
