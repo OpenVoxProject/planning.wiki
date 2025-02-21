@@ -2,15 +2,15 @@ A project is made successful by the amazing people involved. This page documents
 
 Some roles are not currently filled, and for those we invite you to learn about the [[application process|Open Volunteer Roles]].
 
-| Role                                                        | Responsibilities                    | Lead                     |
-| ----------------------------------------------------------- | ----------------------------------- | ------------------------ |
-| [Evangelists](#evangelists)                                 | Attract contributors to the project |                          |
-| [Security Team Lead](#security-team-lead)                   | Oversee security response protocol  |                          |
-| [Release Engineering Lead](#release-engineering-lead)       | Manage & operate release pipelines  |                          |
-| [Infrastructure Team Lead](#infrastructure-team-lead)       | Manage & coordinate infra needs     | [Gene Liverman](https://github.com/genebean) |
-| [OpenVox Core Framework Lead](#openvox-core-framework-lead) | Maintain core ruby project          |                          |
-| [OpenVox Server Lead](#openvox-server-lead)                 | Maintain Clojure server project     |                          |
-| [OpenVox Database Lead](#openvox-database-lead)             | Maintain openvoxdb                  |                          |
+| Role                                                        | Responsibilities                    | Lead                     | SIG |
+| ----------------------------------------------------------- | ----------------------------------- | ------------------------ | --- |
+| [Evangelists](#evangelists)                                 | Attract contributors to the project |                          | [SIG](https://github.com/OpenVoxProject/planning/wiki/%7BSIG%7D-Evangelism) |
+| [Security Team Lead](#security-team-lead)                   | Oversee security response protocol  |                          | [SIG](https://github.com/OpenVoxProject/planning/wiki/%7BSIG%7D-Security-Team) |
+| [Release Engineering Lead](#release-engineering-lead)       | Manage & operate release pipelines  |                          | [SIG](https://github.com/OpenVoxProject/planning/wiki/%7BSIG%7D-Release-Engineering) |
+| [Infrastructure Team Lead](#infrastructure-team-lead)       | Manage & coordinate infra needs     | [Gene Liverman](https://github.com/genebean) | [SIG](https://github.com/OpenVoxProject/planning/wiki/%7BSIG%7D-Infrastructure) |
+| [OpenVox Core Framework Lead](#openvox-core-framework-lead) | Maintain core ruby project          |                          | |
+| [OpenVox Server Lead](#openvox-server-lead)                 | Maintain Clojure server project     |                          | |
+| [OpenVox Database Lead](#openvox-database-lead)             | Maintain openvoxdb                  |                          | |
 
 
 ***
