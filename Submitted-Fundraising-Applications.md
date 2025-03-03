@@ -10,11 +10,11 @@
 >
 > Along the same vein, we will be building tooling to automate vulnerability assessment for content in the ecosystem and a safe & responsible reporting mechanism.
 >
-> Funding levels of ~ 50k would provide us with
+> Funding levels of ~$250k USD would provide us with
 > - staffing in USA and EMEA, our two largest userbases 
 > - training for security staff and developers
 > - developer time for basic tooling
 >
-> Funding level of 75k would also provide us with
+> Funding level of ~$375k USD would also provide us with
 > - staffing in APAC for global coverage
 > - developer time for advanced vulnerability reporting mechanisms
