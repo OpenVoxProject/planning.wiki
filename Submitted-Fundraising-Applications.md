@@ -1,8 +1,8 @@
 ## Alpha-Omega
 
-URL: https://alpha-omega.dev/grants/how-to-apply/
-Applied on: March 3, 2025
-Applicant: binford2k
+* URL: https://alpha-omega.dev/grants/how-to-apply/
+* Applied on: March 3, 2025
+* Applicant: binford2k
 
 > OpenVox (https://voxpupuli.org/openvox/) is an open source fork of the now fully commercial Puppet. As a configuration management tool, it is effectively root access to every system in an infrastructure. A vulnerability in a Puppet module or in OpenVox itself, could lead to automated full infrastructure compromise. A Puppet module is effectively a bundle of configuration content run with root privileges on every managed node. It can contain arbitrary executable code.
 >
