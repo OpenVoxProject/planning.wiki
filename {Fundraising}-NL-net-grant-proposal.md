@@ -5,6 +5,11 @@
 * Project: OpenVox, a community maintained implementation of the Puppet configuration management language
 * Website: https://voxpupuli.org/openvox/
 
+## Status:
+
+* Email acknowledgment of proposal received on February 11. The first selection round should take approximately nine weeks -- about mid to late April.
+
+---
 
 ## Abstract: Can you explain the whole project and its expected outcome(s).
 
