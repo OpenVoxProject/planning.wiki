@@ -1,6 +1,14 @@
 * URL: https://alpha-omega.dev/grants/how-to-apply/
 * Applied on: March 3, 2025
 * Applicant: binford2k
+* Scope & goal: this grant will help us form a security response team and protocol. It may also help fund tooling to help improve the state of supply chain security in the Puppet ecosystem.
+
+## Status:
+
+* Email acknowledgment of proposal received on March 3.
+* Passed the weed-out round. Ben is now working on a SOW proposal and scheduling a meeting with their technical strategist.
+
+---
 
 OpenVox (https://voxpupuli.org/openvox/) is an open source fork of the now fully commercial Puppet. As a configuration management tool, it is effectively root access to every system in an infrastructure. A vulnerability in a Puppet module or in OpenVox itself, could lead to automated full infrastructure compromise. A Puppet module is effectively a bundle of configuration content run with root privileges on every managed node. It can contain arbitrary executable code.
 
