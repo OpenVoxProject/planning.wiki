@@ -13,3 +13,4 @@ To be sustainable, the organization needs funding. For example, an effective sec
 
 # Resources
 - [[Submitted Fundraising Applications]]
+- [Google ad grants](https://www.google.com/grants/get-started/)
