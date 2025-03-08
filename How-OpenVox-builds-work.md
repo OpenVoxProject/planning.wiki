@@ -31,6 +31,33 @@ Note that when creating a new release of the agent, you must update the [version
 
 The process for building the agent is now mostly in GitHub Actions. They share a [`build_vanagon.yml`](https://github.com/OpenVoxProject/shared-actions/blob/main/.github/workflows/build_vanagon.yml) workflow, which contains the full list of platforms that OpenVox currently supports for the agent. An example of how this shared workflow is used can be found in [puppet-runtime](https://github.com/OpenVoxProject/puppet-runtime/blob/main/.github/workflows/build.yml). The shared workflow is able to upload these artifacts to the appropriate S3 bucket locations.
 
+### MacOS Builds
+In order to build the MacOS (osx-15-arm64) puppet-runtime and openvox-agent, you will need to set up a MacOS VM on a MacOS host and run the build process inside it. [UTM](https://mac.getutm.app/) is recommended. You should create a fresh copy every time you do a build.  All build commands need to be run from a root shell (`sudo su - root`). Then, you will need to install XCode tools, build libyaml from source, then install Ruby (rbenv recommended).
+```
+xcode-select --install
+
+curl -o yaml-0.2.5.tar.gz https://pyyaml.org/download/libyaml/yaml-0.2.5.tar.gz
+tar xf yaml-0.2.5.tar.gz 
+cd yaml-0.2.5
+./configure
+make
+make install
+
+git clone https://github.com/rbenv/rbenv.git ~/.rbenv
+~/.rbenv/bin/rbenv init
+(Open a new terminal or run /bin/bash)
+git clone https://github.com/rbenv/ruby-build.git "$(rbenv root)"/plugins/ruby-build
+rbenv install 3.2.7
+```
+If you are planning on uploading the artifacts after build and have the appropriate AWS credentials in `~/.aws`, install AWS CLI.
+```
+softwareupdate --install-rosetta
+curl -o AWSCLIV2.pkg https://awscli.amazonaws.com/AWSCLIV2.pkg
+installer -pkg ./AWSCLIV2.pkg -target /
+```
+
+Builds are currently unsigned until we sign up for an Apple Developer Account and get the process working.
+
 ## `openvox-server/openvoxdb`
 
 These are built using our slightly tweaked version of [ezbake](https://github.com/openvoxproject/ezbake), which allows us to change the name of the packages.
