@@ -18,3 +18,7 @@ A project of this magnitude has a lot of moving parts in our infrastructure. We'
 ### Announcements
 
 * https://voxpupuli.org/blog/2025/03/04/openvox-downloads-and-mirroring/
+
+### High-level Planning Tickets
+
+* https://github.com/OpenVoxProject/planning/issues/40
