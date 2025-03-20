@@ -32,6 +32,7 @@ Note that when creating a new release of the agent, you must update the [version
 The process for building the agent is now mostly in GitHub Actions. They share a [`build_vanagon.yml`](https://github.com/OpenVoxProject/shared-actions/blob/main/.github/workflows/build_vanagon.yml) workflow, which contains the full list of platforms that OpenVox currently supports for the agent. An example of how this shared workflow is used can be found in [puppet-runtime](https://github.com/OpenVoxProject/puppet-runtime/blob/main/.github/workflows/build.yml). The shared workflow is able to upload these artifacts to the appropriate S3 bucket locations.
 
 ### MacOS Builds
+
 In order to build the MacOS (osx-15-arm64) puppet-runtime and openvox-agent, you will need to set up a MacOS VM on a MacOS host and run the build process inside it. [UTM](https://mac.getutm.app/) is recommended. You should create a fresh copy every time you do a build.  All build commands need to be run from a root shell (`sudo su - root`). Then, you will need to install XCode tools, build libyaml from source, then install Ruby (rbenv recommended).
 ```
 xcode-select --install
@@ -57,6 +58,14 @@ installer -pkg ./AWSCLIV2.pkg -target /
 ```
 
 Builds are currently unsigned until we sign up for an Apple Developer Account and get the process working.
+
+## Windows Builds
+
+To build for Windows, you should use a relatively modern OS (probably anything Server 2016+/10+ will work, but I've used 11 and Server 2022).  You will need to install Cygwin.  Put the setup_x86_64.exe installer file in the root of C:\.  At the base of the repos, there is a setup.bat which will use the Cygwin installer to install the base packages needed in order to do a successful `bundle install` (e.g. https://github.com/OpenVoxProject/puppet-runtime/blob/main/setup.bat).  This is a little bit of a chicken and egg problem, since you need Cygwin to install git in order to clone the repo, so just take a look at that file and run the command manually in Powershell.
+
+From the Cygwin terminal, clone the repo and build as described above. The platform string we are using for Windows builds is `windows-2019-x64`, but this is really just a placeholder for "any Windows newer than Server 2016 or Windows 10".
+
+In order to build `openvox-agent`, you will need to manually install https://github.com/wixtoolset/wix3/releases/download/wix3141rtm/wix314.exe first.
 
 ## `openvox-server/openvoxdb`
 
