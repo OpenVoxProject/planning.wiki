@@ -67,6 +67,8 @@ From the Cygwin terminal, clone the repo and build as described above. The platf
 
 In order to build `openvox-agent`, you will need to manually install https://github.com/wixtoolset/wix3/releases/download/wix3141rtm/wix314.exe first.
 
+Builds are currently unsigned which will trigger SmartScreen to block the installer at first. We'll figure out signing soon.
+
 ## `openvox-server/openvoxdb`
 
 These are built using our slightly tweaked version of [ezbake](https://github.com/openvoxproject/ezbake), which allows us to change the name of the packages.
