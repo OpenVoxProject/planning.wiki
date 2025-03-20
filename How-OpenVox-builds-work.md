@@ -59,7 +59,7 @@ installer -pkg ./AWSCLIV2.pkg -target /
 
 Builds are currently unsigned until we sign up for an Apple Developer Account and get the process working.
 
-## Windows Builds
+### Windows Builds
 
 To build for Windows, you should use a relatively modern OS (probably anything Server 2016+/10+ will work, but I've used 11 and Server 2022).  You will need to install Cygwin.  Put the setup_x86_64.exe installer file in the root of C:\.  At the base of the repos, there is a setup.bat which will use the Cygwin installer to install the base packages needed in order to do a successful `bundle install` (e.g. https://github.com/OpenVoxProject/puppet-runtime/blob/main/setup.bat).  This is a little bit of a chicken and egg problem, since you need Cygwin to install git in order to clone the repo, so just take a look at that file and run the command manually in Powershell.
 
