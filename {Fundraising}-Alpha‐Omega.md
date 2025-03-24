@@ -7,6 +7,9 @@
 
 * Email acknowledgment of proposal received on March 3.
 * Passed the weed-out round. Ben is now working on a SOW proposal and scheduling a meeting with their technical strategist.
+* They're concerned that helping us hire a team isn't sustainable; how will we continue to pay them after the grant runs out? Instead, they'd like to collaborate with Perforce to offer us a comprehensive security audit. Terms: they'd pay half, Perforce would pay half, the results would go to both Vox Pupuli and Perforce.
+* In order to take advantage of this, we would need a trusted team of security developers who can resolve issues while under embargo.
+* Coordinating meeting with Jake (p4) and Michael (A-O).
 
 ---
 
