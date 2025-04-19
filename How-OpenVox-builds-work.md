@@ -32,6 +32,8 @@ The process for building the agent is now mostly in GitHub Actions. They share a
 
 ### MacOS Builds
 
+!!! Important !!! You should use a fresh VM each time you build something that hasn't built any of the components previously. Because we are using `--engine local` and files are installed locally before being packaged up, vanagon seems to only package up changes in this build versus the last one. This will result in bad output.
+
 In order to build the MacOS (osx-15-arm64) puppet-runtime and openvox-agent, you will need to set up a MacOS VM on a MacOS host and run the build process inside it. [UTM](https://mac.getutm.app/) is recommended. You should create a fresh copy every time you do a build.  All build commands need to be run from a root shell (`sudo su - root`). Then, you will need to install XCode tools, build libyaml from source, then install Ruby (rbenv recommended).
 ```
 xcode-select --install
