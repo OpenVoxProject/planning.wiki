@@ -1,4 +1,4 @@
-A solid build pipeline is the strongest enabler to a solid and sustainable project. This page documents current status of that pipeline and of all the components it builds for each platform.
+A solid build pipeline is the strongest enabler to a solid and sustainable project. This page documents current status of that pipeline and of all the components it builds for each platform. See a problem you might be able to fix? Holler in the Slack to see if anyone's working on it and jump right in to help!
 
 ## OpenVox Agent
 
