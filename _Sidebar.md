@@ -9,6 +9,7 @@
 * [Technical Steering](https://github.com/OpenVoxProject/planning/wiki/OpenVox-Technical-Steering)
 * [How OpenVox builds work](https://github.com/OpenVoxProject/planning/wiki/How-OpenVox-builds-work)
 * [[Adding support for new platforms]]
+* [[Build Status]]
 
 
 ### Special Interest Groups [SIG]
