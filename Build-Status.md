@@ -16,3 +16,10 @@ A solid build pipeline is the strongest enabler to a solid and sustainable proje
 | Amazon 2    |      *      | x86_64  |   ❌   | this should be just a matter of creating a build definition. See [checklist](). |
 | Amazon 2023 |      *      |         |   ✅   |         |
 
+## OpenVox Server
+
+| Platform    | Version     | Arch    | Status | Blocker |
+|-------------|:-----------:|---------|:------:|---------|
+| Debian      |  10-12      |         |   ✅   |         |
+| Ubuntu      | 18.04-24.04 |         |   ✅   |         |
+| RHEL        |     7-10    |         |   ✅   |         |
