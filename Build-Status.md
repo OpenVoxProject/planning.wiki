@@ -8,7 +8,7 @@ A solid build pipeline is the strongest enabler to a solid and sustainable proje
 | Ubuntu      | 18.04-24.04 |         |   ✅   |         |
 | RHEL        |     7-10    |         |   ✅   |         |
 | Fedora      |    36-41    |         |   ✅   |         |
-| Fedora      |     42      |         |   ❌   | pxp-agent doesn't compile on f42. I think the fix is to remove `yaml-cpp` |
+| Fedora      |     42      |         |   ❌   | Validating ripping out yaml-cpp is okay. In progress. |
 | SLES        |     15      |         |   ✅   |         |
 | MacOS       |      *      |         |   ❌   | not sure how to validate signed installer packages |
 | Windows     |      *      |         |   ❌   | does anyone know how to get the right certificate for signing Windows packages? |
