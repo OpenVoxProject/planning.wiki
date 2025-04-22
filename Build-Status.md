@@ -6,7 +6,6 @@ A solid build pipeline is the strongest enabler to a solid and sustainable proje
 |-----------|:-------:|---------|:------:|---------|
 | Debian    |    *    |         |   ✅   |         |
 | Ubuntu    |    *    |         |   ✅   |         |
-| Debian    |    *    |         |   ✅   |         |
 | CentOS    |    *    |         |   ✅   |         |
 | RHEL      |    *    |         |   ✅   |         |
 | Fedora    |    *    |         |   ✅   |         |
