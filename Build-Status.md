@@ -11,7 +11,7 @@ A solid build pipeline is the strongest enabler to a solid and sustainable proje
 | Fedora      |     42      |         |   ❌   | Validating ripping out yaml-cpp is okay. In progress. |
 | SLES        |     15      |         |   ✅   |         |
 | MacOS       |      *      |         |   ❌   | Nick working on signing and testing the signed package. |
-| Windows     |      *      |         |   ❌   | Evaluating providers of an EV signing cert  |
+| Windows     |      *      |         |   ❌   | Evaluating providers of an EV signing cert. RC builds work. Also need to fix a path.  |
 | Amazon 2    |      *      | aarch64 |   ✅   |         |
 | Amazon 2    |      *      | x86_64  |   ❌   | this should be just a matter of creating a build definition. See [checklist](https://github.com/OpenVoxProject/planning/wiki/Adding-support-for-new-platforms). |
 | Amazon 2023 |      *      |         |   ✅   |         |
