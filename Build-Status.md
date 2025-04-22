@@ -13,7 +13,7 @@ A solid build pipeline is the strongest enabler to a solid and sustainable proje
 | MacOS       |      *      |         |   ❌   | not sure how to validate signed installer packages |
 | Windows     |      *      |         |   ❌   | does anyone know how to get the right certificate for signing Windows packages? |
 | Amazon 2    |      *      | aarch64 |   ✅   |         |
-| Amazon 2    |      *      | x86_64  |   ❌   | this should be just a matter of creating a build definition. See [checklist](). |
+| Amazon 2    |      *      | x86_64  |   ❌   | this should be just a matter of creating a build definition. See [checklist](https://github.com/OpenVoxProject/planning/wiki/Adding-support-for-new-platforms). |
 | Amazon 2023 |      *      |         |   ✅   |         |
 
 
@@ -24,6 +24,10 @@ A solid build pipeline is the strongest enabler to a solid and sustainable proje
 | Debian      |  10-12      |         |   ✅   |         |
 | Ubuntu      | 18.04-24.04 |         |   ✅   |         |
 | RHEL        |     7-10    |         |   ✅   |         |
+| SLES        |     15      |         |   ✅   |         |
+| Amazon 2    |      *      | aarch64 |   ✅   |         |
+| Amazon 2    |      *      | x86_64  |   ❌   | this should be just a matter of creating a build definition. See [checklist](https://github.com/OpenVoxProject/planning/wiki/Adding-support-for-new-platforms). |
+| Amazon 2023 |      *      |         |   ✅   |         |
 
 
 ## OpenVox DB
@@ -33,3 +37,7 @@ A solid build pipeline is the strongest enabler to a solid and sustainable proje
 | Debian      |  10-12      |         |   ✅   |         |
 | Ubuntu      | 18.04-24.04 |         |   ✅   |         |
 | RHEL        |     7-10    |         |   ✅   |         |
+| SLES        |     15      |         |   ✅   |         |
+| Amazon 2    |      *      | aarch64 |   ✅   |         |
+| Amazon 2    |      *      | x86_64  |   ❌   | this should be just a matter of creating a build definition. See [checklist](https://github.com/OpenVoxProject/planning/wiki/Adding-support-for-new-platforms). |
+| Amazon 2023 |      *      |         |   ✅   |         |
