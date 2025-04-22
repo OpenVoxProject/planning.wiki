@@ -15,5 +15,5 @@ A solid build pipeline is the strongest enabler to a solid and sustainable proje
 | Windows     |      *      |         |   ❌   | does anyone know how to get the right certificate for signing Windows packages? |
 | Amazon 2    |      *      | aarch64 |   ✅   |         |
 | Amazon 2    |      *      | x86_64  |   ❌   | this should be just a matter of creating a build definition. See [checklist](). |
-| Amazon 2023 |      *      | aarch64 |   ✅   |         |
+| Amazon 2023 |      *      |         |   ✅   |         |
 
