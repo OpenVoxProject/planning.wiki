@@ -6,7 +6,6 @@ A solid build pipeline is the strongest enabler to a solid and sustainable proje
 |-------------|:-----------:|---------|:------:|---------|
 | Debian      |  10-12      |         |   ✅   |         |
 | Ubuntu      | 18.04-24.04 |         |   ✅   |         |
-| CentOS      |      *      |         |   ✅   |         |
 | RHEL        |     7-10    |         |   ✅   |         |
 | Fedora      |    36-41    |         |   ✅   |         |
 | Fedora      |     42      |         |   ❌   | pxp-agent doesn't compile on f42. I think the fix is to remove `yaml-cpp` |
