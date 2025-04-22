@@ -2,16 +2,18 @@ A solid build pipeline is the strongest enabler to a solid and sustainable proje
 
 ## OpenVox Agent
 
-| Platform  | Version | Arch    | Status | Blocker |
-|-----------|:-------:|---------|:------:|---------|
-| Debian    |    *    |         |   ✅   |         |
-| Ubuntu    |    *    |         |   ✅   |         |
-| CentOS    |    *    |         |   ✅   |         |
-| RHEL      |    *    |         |   ✅   |         |
-| Fedora    |    *    |         |   ✅   |         |
-| Fedora    |    42   |         |   ❌   | pxp-agent doesn't compile on f42. I think the fix is to remove `yaml-cpp` |
-| MacOS     |    *    |         |   ❌   | not sure how to validate signed installer packages |
-| Windows   |    *    |         |   ❌   | does anyone know how to get the right certificate for signing Windows packages? |
-| Amazon 2  |         | aarch64 |   ✅   |         |
-| Amazon 2  |         | x86_64  |   ❌   | this should be just a matter of creating a build definition. See [checklist](). |
+| Platform    | Version     | Arch    | Status | Blocker |
+|-------------|:-----------:|---------|:------:|---------|
+| Debian      |  10-12      |         |   ✅   |         |
+| Ubuntu      | 18.04-24.04 |         |   ✅   |         |
+| CentOS      |      *      |         |   ✅   |         |
+| RHEL        |     7-10    |         |   ✅   |         |
+| Fedora      |    36-41    |         |   ✅   |         |
+| Fedora      |     42      |         |   ❌   | pxp-agent doesn't compile on f42. I think the fix is to remove `yaml-cpp` |
+| SLES        |     15      |         |   ✅   |         |
+| MacOS       |      *      |         |   ❌   | not sure how to validate signed installer packages |
+| Windows     |      *      |         |   ❌   | does anyone know how to get the right certificate for signing Windows packages? |
+| Amazon 2    |      *      | aarch64 |   ✅   |         |
+| Amazon 2    |      *      | x86_64  |   ❌   | this should be just a matter of creating a build definition. See [checklist](). |
+| Amazon 2023 |      *      | aarch64 |   ✅   |         |
 
