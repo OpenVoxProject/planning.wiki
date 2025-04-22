@@ -8,7 +8,7 @@ A solid build pipeline is the strongest enabler to a solid and sustainable proje
 | Ubuntu      | 18.04-24.04 |         |   ✅   |         |
 | RHEL        |     7-10    |         |   ✅   |         |
 | Fedora      |    36-41    |         |   ✅   |         |
-| Fedora      |     42      |         |   ❌   | Validating ripping out yaml-cpp is okay. In progress. |
+| Fedora      |     42      |         |   ❌   | Validating [ripping out yaml-cpp](https://github.com/OpenVoxProject/puppet-runtime/commit/69541c02e975c4f22bcf75b89ee7990b520366f3) is okay, as this was failing the build, but is not needed. In progress. |
 | SLES        |     15      |         |   ✅   |         |
 | MacOS       |      *      |         |   ❌   | Nick working on signing and testing the signed package. |
 | Windows     |      *      |         |   ❌   | Evaluating providers of an EV signing cert. RC builds work. Also need to fix a path.  |
