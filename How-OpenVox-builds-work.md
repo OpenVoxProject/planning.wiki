@@ -60,13 +60,14 @@ installer -pkg ./AWSCLIV2.pkg -target /
 ```
 
 #### Signing
-To set up a VM with the appropriate cert in the right place for the tasks to sign the right things, you will need the actual Apple Developer account signing identity (cert + private key) as well as the [Apple Developer intermediate cert](https://www.apple.com/certificateauthority/DeveloperIDG2CA.cer). The Apple Developer account signing identity will have a description like `Developer ID Application: <Company name> (some stuff)`.
+To set up a VM with the appropriate cert in the right place for the tasks to sign the right things, you will need the actual Apple Developer account Application signing identity (cert + private key, can be exported together as a .p12 file), the Installer signing identity, and the [Apple Developer intermediate cert](https://www.apple.com/certificateauthority/DeveloperIDG2CA.cer). The Apple Developer account signing identity will have a description like `Developer ID Application: <Company name> (some stuff)`.
 
 First, open the Keychain Access app and unlock the System keychain. For some reason, this doesn't always work in the terminal when logged in as root.
 
 ```
 security import /path/to/DeveloperIDG2CA.cer -k /Library/Keychains/System.keychain
-security import /path/to/identity.p12 -k /Library/Keychains/System.keychain -P <password> -T /usr/bin/codesign
+security import /path/to/application_identity.p12 -k /Library/Keychains/System.keychain -P <password> -T /usr/bin/codesign
+security import /path/to/installer_identity.p12 -k /Library/Keychains/System.keychain -P <password> -T /usr/bin/productsign
 security set-key-partition-list -S "apple-tool:,apple:" -D <description of identity> /Library/Keychains/System.keychain
 ```
 
