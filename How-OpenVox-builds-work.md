@@ -35,6 +35,7 @@ The process for building the agent is now mostly in GitHub Actions. They share a
 !!! Important !!! You should use a fresh VM each time you build something that hasn't built any of the components previously. Because we are using `--engine local` and files are installed locally before being packaged up, vanagon seems to only package up changes in this build versus the last one. This will result in bad output.
 
 In order to build the MacOS (osx-15-arm64) puppet-runtime and openvox-agent, you will need to set up a MacOS VM on a MacOS host and run the build process inside it. [UTM](https://mac.getutm.app/) is recommended. You should create a fresh copy every time you do a build.  All build commands need to be run from a root shell (`sudo su - root`). Then, you will need to install XCode tools, build libyaml from source, then install Ruby (rbenv recommended).
+
 ```
 xcode-select --install
 
@@ -58,7 +59,17 @@ curl -o AWSCLIV2.pkg https://awscli.amazonaws.com/AWSCLIV2.pkg
 installer -pkg ./AWSCLIV2.pkg -target /
 ```
 
-Builds are currently unsigned until we sign up for an Apple Developer Account and get the process working.
+#### Signing
+To set up a VM with the appropriate cert in the right place for the tasks to sign the right things, you will need the actual Apple Developer account signing identity (cert + private key) as well as the [Apple Developer intermediate cert](https://www.apple.com/certificateauthority/DeveloperIDG2CA.cer). The Apple Developer account signing identity will have a description like `Developer ID Application: <Company name> (some stuff)`.
+
+First, open the Keychain Access app and unlock the System keychain. For some reason, this doesn't always work in the terminal when logged in as root.
+
+```
+security import /path/to/DeveloperIDG2CA.cer -k /Library/Keychains/System.keychain
+security import /path/to/identity.p12 -k /Library/Keychains/System.keychain -P <password> -T /usr/bin/codesign
+security set-key-partition-list -S "apple-tool:,apple:" -D <description of identity> /Library/Keychains/System.keychain
+```
+
 
 ### Windows Builds
 
