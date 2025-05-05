@@ -60,18 +60,23 @@ installer -pkg ./AWSCLIV2.pkg -target /
 ```
 
 #### Signing
-To set up a VM with the appropriate cert in the right place for the tasks to sign the right things, you will need the actual Apple Developer account Application signing identity (cert + private key, can be exported together as a .p12 file), the Installer signing identity, and the [Apple Developer intermediate cert](https://www.apple.com/certificateauthority/DeveloperIDG2CA.cer). The Apple Developer account signing identity will have a description like `Developer ID Application: <Company name> (some stuff)`. The installer identity will be similar but say `Installer` instead of `Application`.
+To set up a VM with the appropriate cert in the right place for the tasks to sign the right things, you will need the actual Apple Developer account Application signing identity (cert + private key, can be exported together as a .p12 file), the Installer signing identity, and the [Apple Developer intermediate cert](https://www.apple.com/certificateauthority/DeveloperIDG2CA.cer). The Apple Developer account signing identity will have a description like `Developer ID Application: <Company name> (<10 character team ID>)`. The installer identity will be similar but say `Installer` instead of `Application`.  
 
-First, open the Keychain Access app and unlock the System keychain. For some reason, this doesn't always work in the terminal when logged in as root.
+Note the 10-character team ID.  You will also need an application token generated from your personal Apple ID that is part of the organization in the Apple Developer account.
+
+You will need to have the Xcode app installed (not just the Xcode CLI tools).
 
 ```
-security import /path/to/DeveloperIDG2CA.cer -k /Library/Keychains/System.keychain
-security import /path/to/application_identity.p12 -k /Library/Keychains/System.keychain -P <password> -T /usr/bin/codesign
-security import /path/to/installer_identity.p12 -k /Library/Keychains/System.keychain -P <password> -T /usr/bin/productsign
-security set-key-partition-list -S "apple-tool:,apple:" -D <description of application identity> /Library/Keychains/System.keychain
+security create-keychain signing
+security import /path/to/DeveloperIDG2CA.cer -k signing
+security import /path/to/application_identity.p12 -k signing -P <password> -T /usr/bin/codesign
+security import /path/to/installer_identity.p12 -k signing -P <password> -T /usr/bin/productsign
+security set-key-partition-list -S "apple-tool:,apple:" -D <description of application identity> signing
+security set-key-partition-list -S "apple-tool:,apple:" -D <description of installer identity> signing
+xcrun notarytool store-credentials "OpenVoxNotaryProfile" --apple-id "your@email.com" --password "<app token>" --team-id <10 character team ID>
 ```
 
-In the MacOS agent package, the puppet, pxp-agent, and wrapper.sh files are signed by the application key. The dmg file is signed with the installer key. In order for the automation to work correctly, you need to set the following environment variables:
+In the MacOS agent package, the puppet, pxp-agent, and wrapper.sh files are signed by the application key. The pkg file inside the dmg is signed with the installer key. Lastly, the dmg itself is signed with the application key.  In order for the automation to work correctly, you need to set the following environment variables:
 * OSX_SIGNING_KEYCHAIN_PW - The password to unlock the keychain (yes, this isn't great, we'll make this more secure before we put it in GitHub Actions)
 * OSX_SIGNING_KEYCHAIN - The path to the keychain where the certs/keys are stored. This should be `/Library/Keychains/System.keychain` so that `root` can access it.
 * OSX_CODESIGNING_CERT - The description of the application identity described above
