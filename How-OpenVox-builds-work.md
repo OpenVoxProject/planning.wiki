@@ -79,8 +79,8 @@ xcrun notarytool store-credentials "OpenVoxNotaryProfile" --apple-id "your@email
 In the MacOS agent package, the puppet, pxp-agent, and wrapper.sh files are signed by the application key. The pkg file inside the dmg is signed with the installer key. Lastly, the dmg itself is signed with the application key.  In order for the automation to work correctly, you need to set the following environment variables:
 * OSX_SIGNING_KEYCHAIN_PW - The password to unlock the keychain (yes, this isn't great, we'll make this more secure before we put it in GitHub Actions)
 * OSX_SIGNING_KEYCHAIN - The path to the keychain where the certs/keys are stored. This should be `/Library/Keychains/System.keychain` so that `root` can access it.
-* OSX_CODESIGNING_CERT - The description of the application identity described above
-* OSX_DMGSIGNING_CERT - The description of the installer identity described above
+* OSX_APPLICATION_SIGNING_CERT - The description of the application identity described above
+* OSX_INSTALLER_SIGNING_CERT - The description of the installer identity described above
 * VANAGON_FORCE_SIGNING - Unless you are doing a dev build and don't need signing, set this to `true` (or anything, I think). Otherwise, make sure it is `unset`.
 
 ### Windows Builds
