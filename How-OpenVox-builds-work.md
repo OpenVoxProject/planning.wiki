@@ -69,7 +69,7 @@ You will need to have the Xcode app installed (not just the Xcode CLI tools).
 ```
 security create-keychain signing
 security unlock-keychain /var/root/Library/Keychains/signing-db
-security import /path/to/DeveloperIDG2CA.cer -k signing
+security import /path/to/DeveloperIDG2CA.cer -k /Library/Keychains/System.keychain
 security import /path/to/application_identity.p12 -k signing -P <password> -T /usr/bin/codesign
 security import /path/to/installer_identity.p12 -k signing -P <password> -T /usr/bin/productsign
 security set-key-partition-list -S "apple-tool:,apple:" -D <description of application identity> signing
