@@ -109,7 +109,7 @@ The [openvox-server](https://github.com/openvoxproject/openvox-server) and [open
 
 ## Signing packages and creating the repos
 
-To create the repository packages (i.e. the rpm files at https://yum.overlookinfratech.com/ to set up the repo on your machine), [openvox-release](https://github.com/openvoxproject/openvox-release) is used. The packages this generates will place the public key in the right place and import it, and set up the appropriate [apt](https://apt.overlookinfratech.com)/[yum](https://yum.overlookinfratech.com) repo on your machine.
+To create the repository packages (i.e. the rpm files at https://yum.voxpupuli.org/ to set up the repo on your machine), [openvox-release](https://github.com/openvoxproject/openvox-release) is used. The packages this generates will place the public key in the right place and import it, and set up the appropriate [apt](https://apt.overlookinfratech.com)/[yum](https://yum.overlookinfratech.com) repo on your machine.
 
 Signing is performed using the [`sign_from_s3.rb`](https://github.com/OpenVoxProject/misc/blob/main/signing/sign_from_s3.rb) script run on an Overlook InfraTech GCP instance. You won't be able to use this yourself without the private signing key, but you can see the code used. It downloads the unsigned packages from the [OSL openvox-artifacts S3 bucket](https://artifacts.overlookinfratech.com), signs them, then incorporates them into yum and apt repos, which are then later synced to the S3 buckets. The apt repo is currently maintained with the [reprepro](https://wiki.debian.org/DebianRepository/SetupWithReprepro) tool. At some point, we'll move this to a more automated and sustainable workflow.
 
