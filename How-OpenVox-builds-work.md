@@ -6,6 +6,12 @@ Building off of [the work Jeff Clark did to improve Docker support in Vanagon](h
 
 Generally, you will be able to build all packages locally yourself by using Rake tasks, or a GitHub action set up for this purpose.
 
+## Where generated files are uploaded
+
+The S3 buckets where files get uploaded to is generously run by the [OSU Open Source Lab](https://osuosl.org/) and lives at `https://s3.osuosl.org/<bucket-name>`. The `openvox-artifacts` bucket is where intermediate build files are uploaded to (e.g. `puppet-runtime`, unsigned `openvox-agent` packages, etc.). The `openvox-yum` and `openvox-apt` buckets contain the actual repos that package managers point to, as well as rpm/deb files to set up those repos with the the public key. CNAMEs {apt,yum,artifacts}.overlookinfratech.com are set up to point to these OSL URLs.
+
+Originally, the repo files pointed to the overlookinfratech.com addresses. As of 2025-05-06, these now point to {apt,yum}.voxpupuli.org. This is a mirror of the OSL buckets, and is not updated immediately upon uploading something to the bucket. The mirrors sync every hour. If you need the sync to happen immediately (e.g. on a new release), contact NickB to do this.
+
 ## `openvox-agent`
 
 In some cases, Perforce uses their own internal version of build tools (pl-build-tools) to build for older platforms that ship with build tools that are too old.  Rather than do this, we've moved to utilizing publicly available updated tools instead. These days, that seems to be mostly for el7.
@@ -109,7 +115,7 @@ The [openvox-server](https://github.com/openvoxproject/openvox-server) and [open
 
 ## Signing packages and creating the repos
 
-To create the repository packages (i.e. the rpm files at https://yum.voxpupuli.org/ to set up the repo on your machine), [openvox-release](https://github.com/openvoxproject/openvox-release) is used. The packages this generates will place the public key in the right place and import it, and set up the appropriate [apt](https://apt.overlookinfratech.com)/[yum](https://yum.overlookinfratech.com) repo on your machine.
+To create the repository packages (i.e. the rpm files at https://yum.voxpupuli.org/ to set up the repo on your machine), [openvox-release](https://github.com/openvoxproject/openvox-release) is used. The packages this generates will place the public key in the right place and import it, and set up the appropriate [apt](https://apt.overlookinfratech.com)/[yum](https://yum.overlookinfratech.com) repo on your machine. There is a build action to build and upload these files automatically. Note that the voxpupuli.org mirror will not sync immediately (unless you contact Nick and ask him to do so).
 
 Signing is performed using the [`sign_from_s3.rb`](https://github.com/OpenVoxProject/misc/blob/main/signing/sign_from_s3.rb) script run on an Overlook InfraTech GCP instance. You won't be able to use this yourself without the private signing key, but you can see the code used. It downloads the unsigned packages from the [OSL openvox-artifacts S3 bucket](https://artifacts.overlookinfratech.com), signs them, then incorporates them into yum and apt repos, which are then later synced to the S3 buckets. The apt repo is currently maintained with the [reprepro](https://wiki.debian.org/DebianRepository/SetupWithReprepro) tool. At some point, we'll move this to a more automated and sustainable workflow.
 
