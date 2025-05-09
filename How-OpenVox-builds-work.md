@@ -84,13 +84,13 @@ security set-key-partition-list -S "apple-tool:,apple:" -D <description of insta
 xcrun notarytool store-credentials "OpenVoxNotaryProfile" --apple-id "your@email.com" --password "<app token>" --team-id <10 character team ID>
 ```
 
-In the MacOS agent package, the puppet, pxp-agent, and wrapper.sh files are signed by the application key. The pkg file inside the dmg is signed with the installer key. Lastly, the dmg itself is signed with the application key.  In order for the automation to work correctly, you need to set the following environment variables:
+In the MacOS agent package, all binary files, including `dylib` and `bundle` files, are signed by the application key. The pkg file inside the dmg is signed with the installer key. Lastly, the dmg itself is signed with the application key, and then notarized.  All of this is required in order for Gatekeeper to not complain on MacOS 15+. In order for the automation to work correctly, you need to set the following environment variables:
 * SIGNING_KEYCHAIN_PW - The password to unlock the keychain (yes, this isn't great, we'll make this more secure before we put it in GitHub Actions)
 * SIGNING_KEYCHAIN - The path to the keychain where the certs/keys are stored. This should be `/Library/Keychains/System.keychain` so that `root` can access it.
 * APPLICATION_SIGNING_CERT - The description of the application identity described above
 * INSTALLER_SIGNING_CERT - The description of the installer identity described above
 * NOTARY_PROFILE - The name of the notary profile in the keychain described above
-* VANAGON_FORCE_SIGNING - Unless you are doing a dev build and don't need signing, set this to `true` (or anything, I think). Otherwise, make sure it is `unset`.
+* VANAGON_FORCE_SIGNING - Unless you are doing a dev build and don't need signing, set this to `true` (or anything, I think). Otherwise, make sure it is unset.
 
 ### Windows Builds
 
