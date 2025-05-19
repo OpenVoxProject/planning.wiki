@@ -4,8 +4,8 @@ These are the proposals we have submitted
 
 * [[{Fundraising] Github Secure Open Source Fund]]
 * [[{Fundraising} NL net grant proposal]]
-* [[{Fundraising} Alpha‐Omega]]
+* 
 
 ## Closed
 
-*
+* [[{Fundraising} Alpha‐Omega]] (lost)
