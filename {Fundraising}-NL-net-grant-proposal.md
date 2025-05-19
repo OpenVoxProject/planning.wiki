@@ -9,6 +9,7 @@
 
 * Email acknowledgment of proposal received on February 11. The first selection round should take approximately nine weeks -- about mid to late April.
 * April 15 -- delays in processing. They expect to have information for us in 4-6 weeks.
+* May 19 -- lost
 
 ---
 
