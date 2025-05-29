@@ -11,3 +11,9 @@ One of our big challenges is and will continue to be awareness and attracting pa
 # Members
 
 # Resources
+
+> Account login info is stored in gopass.
+
+* [Buffer social media manager](https://buffer.com)
+    * Fosstodon account
+    * Bluesky account
