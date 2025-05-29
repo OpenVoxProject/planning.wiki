@@ -5,6 +5,7 @@ One of our big challenges is and will continue to be awareness and attracting pa
 # Organization
 
 * Slack channel:
+    * [#social-media](https://voxpupuli.slack.com/app_redirect?channel=social-media)
 * Mailing list aliase(s):
     * social@voxpupuli.org
 * GitHub repositories:
