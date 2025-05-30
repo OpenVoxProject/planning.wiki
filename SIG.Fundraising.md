@@ -4,7 +4,7 @@ To be sustainable, the organization needs funding. For example, an effective sec
 
 # Organization
 
-* Slack channel: [#fundraising](https://voxpupuli.slack.com/app_redirect?channel=fundraising)
+* Slack channel: [#fundraising](https://voxpupuli.slack.com/app_redirect?channel=sig-fundraising)
 * Mailing list aliase(s):
 * GitHub repositories:
 
