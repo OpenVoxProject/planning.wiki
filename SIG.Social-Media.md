@@ -9,7 +9,7 @@ One of our big challenges is and will continue to be awareness and attracting pa
 * Mailing list aliase(s):
     * social@voxpupuli.org
 * GitHub repositories:
-    [`gopass-social` credential storage](https://github.com/voxpupuli/gopass-social)
+    * [`gopass-social` credential storage](https://github.com/voxpupuli/gopass-social)
 
 # Members
 
