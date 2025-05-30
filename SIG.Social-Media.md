@@ -9,6 +9,7 @@ One of our big challenges is and will continue to be awareness and attracting pa
 * Mailing list aliase(s):
     * social@voxpupuli.org
 * GitHub repositories:
+    [`gopass-social` credential storage](https://github.com/voxpupuli/gopass-social)
 
 # Members
 
@@ -17,5 +18,6 @@ One of our big challenges is and will continue to be awareness and attracting pa
 > Account login info is stored in gopass.
 
 * [Buffer social media manager](https://buffer.com)
-    * Fosstodon account
-    * Bluesky account
+    * [@voxpupuli@fosstodon.org](https://fosstodon.org/@voxpupuli/)
+    * [@voxpupuli.bsky.social](https://bsky.app/profile/voxpupuli.bsky.social/)
+* [Fediwall mastodon posts](https://short.voxpupu.li/fediwall)
