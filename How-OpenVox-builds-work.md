@@ -119,6 +119,26 @@ To create the repository packages (i.e. the rpm files at https://yum.voxpupuli.o
 
 Signing is performed using the [`sign_from_s3.rb`](https://github.com/OpenVoxProject/misc/blob/main/signing/sign_from_s3.rb) script run on an Overlook InfraTech GCP instance. You won't be able to use this yourself without the private signing key, but you can see the code used. It downloads the unsigned packages from the [OSL openvox-artifacts S3 bucket](https://artifacts.overlookinfratech.com), signs them, then incorporates them into yum and apt repos, which are then later synced to the S3 buckets. The apt repo is currently maintained with the [reprepro](https://wiki.debian.org/DebianRepository/SetupWithReprepro) tool. At some point, we'll move this to a more automated and sustainable workflow.
 
+> **Warning:** This process is _destructive_ for the Apt repo. While you can add packages to the Yum repository, the Apt repository is replaced with an updated version each time we publish. That means that you must start from an existing repo, such as the one stored on the GCP `signer` instance.
+
+### Process
+
+Until this is further automated, this can only be performed by @nburgan or @binford2k.
+
+1. Log into the `signer` GCP instance and switch to the `signer` user.
+    * Make sure you use a login shell so that profile scripts run
+    * `sudo su --login signer`
+2. Check that the environment contains `ENDPOINT_URL`, `BUCKET_NAME`, etc.
+3. Sync the repos:
+    * `./misc/signing/sync.rb apt`
+    * `./misc/signing/sync.rb yum`
+4. Sign the new package(s):
+    * `./misc/signing/sign_from_s3.rb <component> <version> <repo>`
+    * Example: `./misc/signing/sign_from_s3.rb openvox-agent 8.19.0 openvox8`
+5. Sync the repos again.
+6. Clean up old backups in the `backups` directory.
+
+
 ### Disclaimer
 
 The build machinery is all very new code, written to get things up and running as fast as possible. While we are fairly confident the packages should work as well as the last Perforce-built open source Puppet packages, we do not yet have the testing infrastructure that Perforce does. We'll be working on this soon!
