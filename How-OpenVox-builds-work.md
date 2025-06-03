@@ -121,8 +121,6 @@ Signing is performed using the [`sign_from_s3.rb`](https://github.com/OpenVoxPro
 
 > **Warning:** This process is _destructive_ for the Apt repo. While you can add packages to the Yum repository, the Apt repository is replaced with an updated version each time we publish. That means that you must start from an existing repo, such as the one stored on the GCP `signer` instance.
 
-### Process
-
 Until this is further automated, this can only be performed by @nburgan or @binford2k.
 
 1. Log into the `signer` GCP instance and switch to the `signer` user.
