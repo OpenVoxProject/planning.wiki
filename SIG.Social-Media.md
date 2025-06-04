@@ -15,9 +15,10 @@ One of our big challenges is and will continue to be awareness and attracting pa
 
 # Resources
 
-> Account login info is stored in gopass.
+> Account login info is stored in gopass. LinkedIn does not have a Vox login, instead individual personal accounts are assigned to own/manage the page.
 
 * [Buffer social media manager](https://buffer.com)
     * [@voxpupuli@fosstodon.org](https://fosstodon.org/@voxpupuli/)
     * [@voxpupuli.bsky.social](https://bsky.app/profile/voxpupuli.bsky.social/)
+    * [Vox Pupuli LinkedIn company page](https://www.linkedin.com/company/voxpupuli)
 * [Fediwall mastodon posts](https://short.voxpupu.li/fediwall)
