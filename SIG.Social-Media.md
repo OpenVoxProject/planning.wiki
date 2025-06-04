@@ -43,4 +43,5 @@ We provide a service to the rest of the Vox community by monitoring the [#sig-so
     * [@voxpupuli@fosstodon.org](https://fosstodon.org/@voxpupuli/)
     * [@voxpupuli.bsky.social](https://bsky.app/profile/voxpupuli.bsky.social/)
     * [Vox Pupuli LinkedIn company page](https://www.linkedin.com/company/voxpupuli)
+* [/r/Puppet subreddit](https://www.reddit.com/r/Puppet/)
 * [Fediwall mastodon posts](https://short.voxpupu.li/fediwall)
