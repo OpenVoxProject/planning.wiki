@@ -127,14 +127,13 @@ Until this is further automated, this can only be performed by @nburgan or @binf
     * Make sure you use a login shell so that profile scripts run
     * `sudo su --login signer`
 2. Check that the environment contains `ENDPOINT_URL`, `BUCKET_NAME`, etc.
-3. Sync the repos:
-    * `./misc/signing/sync.rb apt`
-    * `./misc/signing/sync.rb yum`
-4. Sign the new package(s):
+3. Sign the new package(s):
     * `./misc/signing/sign_from_s3.rb <component> <version> <repo>`
     * Example: `./misc/signing/sign_from_s3.rb openvox-agent 8.19.0 openvox8`
-5. Sync the repos again.
-6. Clean up old backups in the `backups` directory.
+4. Sync the repos:
+    * `./misc/signing/sync.rb apt`
+    * `./misc/signing/sync.rb yum`
+5. Clean up old backups in the `backups` directory.
 
 
 ### Disclaimer
