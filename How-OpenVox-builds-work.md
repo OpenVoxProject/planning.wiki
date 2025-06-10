@@ -133,7 +133,7 @@ Until this is further automated, this can only be performed by @nburgan or @binf
 4. Sync the repos. First, do these commands with `DRYRUN=1` and inspect the files it is going to update. Then run without the env var to do the full sync.
     * `./misc/signing/sync.rb apt`
     * `./misc/signing/sync.rb yum`
-5. Clean up old backups in the `backups` directory.
+5. The `backups` directory will have the entire state of the repos BEFORE you did the changes. This is so you can revert things should this process go sideways. Don't delete this folder.  It will do an `aws s3 sync` from the repo into this folder, so leaving it in place means you don't need to download the entire repo every time.
 
 
 ### Disclaimer
