@@ -130,7 +130,7 @@ Until this is further automated, this can only be performed by @nburgan or @binf
 3. Sign the new package(s):
     * `./misc/signing/sign_from_s3.rb <component> <version> <repo>`
     * Example: `./misc/signing/sign_from_s3.rb openvox-agent 8.19.0 openvox8`
-4. Sync the repos:
+4. Sync the repos. First, do these commands with `DRYRUN=1` and inspect the files it is going to update. Then run without the env var to do the full sync.
     * `./misc/signing/sync.rb apt`
     * `./misc/signing/sync.rb yum`
 5. Clean up old backups in the `backups` directory.
