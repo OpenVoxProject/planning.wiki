@@ -1,4 +1,4 @@
-The Special Interest Group (SIG) is the core building block of our operating structure. The intent is to create a lightweight, flexible, and self-maintaining governance. Some of our SIGs, like the [[{SIG} Security Team]], will be more "official" and long-lasting, while some may be more fun and only last as long as necessary.
+The Special Interest Group (SIG) is the core building block of our operating structure. The intent is to create a lightweight, flexible, and self-maintaining governance. Some of our SIGs, like the [[SIG.Security Team]], will be more "official" and long-lasting, while some may be more fun and only last as long as necessary.
 
 # 1. Build interest and gather members
 
