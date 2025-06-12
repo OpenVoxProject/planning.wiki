@@ -11,7 +11,7 @@
 
 
 ### Special Interest Groups [SIG]
-Now located at https://github.com/voxpupuli/community-triage/wiki
+Now located at [community-triage/wiki ](https://github.com/voxpupuli/community-triage/wiki)
 
 
 ### Top-level Issues
