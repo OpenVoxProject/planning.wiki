@@ -1,8 +1,6 @@
 ### Governance
 * [Initial Poll about OpenVox](https://github.com/OpenVoxProject/planning/wiki/%5Bdraft%5D-Poll:-Should-Vox-adopt-the-open-community-fork-of-Puppet%3F)
 * [Community Puppet Project Kickoff](https://github.com/OpenVoxProject/planning/wiki/Community-Puppet-Project-Kickoff)
-* [[Technical Roles & Leads]]
-* [Apply for open volunteer roles](https://github.com/OpenVoxProject/planning/wiki/Open-Volunteer-Roles)
 
 
 ### Technical
@@ -13,12 +11,7 @@
 
 
 ### Special Interest Groups [SIG]
-See the [[SIG process]] if you'd like to run a SIG.
-* [[SIG.Social Media]]
-* [[SIG.Security Team]]
-* [[SIG.Release Engineering]]
-* [[SIG.Infrastructure]]
-* [[SIG.Fundraising]]
+Now located at https://github.com/voxpupuli/community-triage/wiki
 
 
 ### Top-level Issues
