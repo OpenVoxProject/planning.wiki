@@ -126,6 +126,20 @@ Until this is further automated, this can only be performed by @nburgan or @binf
 1. Log into the `signer` GCP instance and switch to the `signer` user.
     * Make sure you use a login shell so that profile scripts run
     * `sudo su --login signer`
+    * If you need to forward your SSH key in order to update the `misc` repo and already have it
+      forwarded to your user, use the following bash function. If someone has a better way, please
+      put it here, because this is not great.
+      ```bash
+      function signer(){
+        dir=$(dirname "${SSH_AUTH_SOCK}")
+        echo "Chowning ${dir} to signer"
+        sudo chown -R signer:signer $(dirname "${SSH_AUTH_SOCK}")
+        sudo --preserve-env=SSH_AUTH_SOCK -u signer -i
+        echo "Chowning ${dir} to ${USER}"
+        sudo chown -R ${USER}:${USER} $(dirname "${SSH_AUTH_SOCK}")
+      }
+        ```
+}
 2. Check that the environment contains `ENDPOINT_URL`, `BUCKET_NAME`, etc.
 3. Sign the new package(s):
     * `./misc/signing/sign_from_s3.rb <component> <version> <repo>`
