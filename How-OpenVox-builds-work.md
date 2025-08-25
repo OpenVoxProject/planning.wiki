@@ -139,7 +139,6 @@ Until this is further automated, this can only be performed by @nburgan or @binf
         sudo chown -R ${USER}:${USER} $(dirname "${SSH_AUTH_SOCK}")
       }
         ```
-}
 2. Check that the environment contains `ENDPOINT_URL`, `BUCKET_NAME`, etc.
 3. Sign the new package(s):
     * `./misc/signing/sign_from_s3.rb <component> <version> <repo>`
