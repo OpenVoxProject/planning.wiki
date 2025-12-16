@@ -7,4 +7,4 @@
 6. Once your changes have been merged, run the [Prepare Release](FIXME_ADD_LINK) GitHub action. This will open a PR for review. If everything is fine, merge it and run the [Release](FIXME_ADD_LINK) GitHub action.  If you find issues, re-run the "Prepare Release" action to update the PR.
 7. Run the [Build puppet-runtime](https://github.com/OpenVoxProject/puppet-runtime/actions/workflows/build.yml) action, and ensure it finishes completely green. Verify the files were uploaded to https://artifacts.overlookinfratech.com/#puppet-runtime/.
 8. Promote the version of puppet-runtime you just built by running [the promote action](https://github.com/OpenVoxProject/openvox/actions/workflows/promote.yml).
-9. Follow steps 3 and 4 above for [openvox packaging](https://github.com/OpenVoxProject/openvox/tree/main/packaging/configs/platforms).
+9. Follow steps 3 and 4 above for [openvox packaging](https://github.com/OpenVoxProject/openvox/tree/main/packaging/configs/platforms) as well as [openbolt packaging](https://github.com/OpenVoxProject/openbolt/tree/main/packaging/configs/platforms).
