@@ -8,7 +8,7 @@
 * [How OpenVox builds work](https://github.com/OpenVoxProject/planning/wiki/How-OpenVox-builds-work)
 * [[Adding support for new platforms]]
 * [[Build Status]]
-* [[The Tangled Web of OpenVox Clojure Dependencies]]
+* [[The Tangled Web of OpenVox Clojure Project Dependencies]]
 
 
 ### Special Interest Groups [SIG]
