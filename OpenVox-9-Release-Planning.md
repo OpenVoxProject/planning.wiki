@@ -51,9 +51,12 @@ This is the largest risk area for the release.
 
 The following issues track individual deprecation removals. The Release Manager will decide which of these land in 9 vs. a later release.
 
+### openvox
+
 #### Commands & CLI
 
 - [ ] **[`puppet doc` command](https://github.com/OpenVoxProject/openvox/issues/330)** — Explicitly deprecated; remove `Puppet::Application::Doc` and related man/reference docs. Migration: use `puppet-strings`.
+- [ ] **[`puppet master` terminology in user-facing strings](https://github.com/OpenVoxProject/openvox/issues/347)** — Replace remaining `puppet master` references in CLI help text, face descriptions, indirector text, reference docs, API endpoint docs, man pages, and the localization template with `Puppet server` / `Puppet Server`. Runtime compatibility code (`:master` run mode, settings aliases, route compatibility) and acceptance test role identifiers are explicitly excluded.
 - [ ] **[Partial CLI argument matching](https://github.com/OpenVoxProject/openvox/issues/334)** — `trollop` silently accepts partial/hyphen-underscore-variant argument names; remove fallback and require exact argument names.
 - [ ] **[`configprint` setting](https://github.com/OpenVoxProject/openvox/issues/337)** — Completely deprecated; remove `--configprint` in favor of `puppet config`.
 
@@ -65,7 +68,7 @@ The following issues track individual deprecation removals. The Release Manager 
 
 #### Serialization
 
-- [ ] **[PSON fallback paths](https://github.com/OpenVoxProject/openvox/issues/333)** — Remove PSON serialization fallback from catalog indirector and the `allow_pson_serialization` setting. Gate on confirming the supported agent matrix no longer includes PSON-only agents. **High compatibility risk.**
+- [ ] **[PSON fallback paths](https://github.com/OpenVoxProject/openvox/issues/333)** — Remove PSON serialization fallback from catalog indirector and the `allow_pson_serialization` setting. Gate on confirming the supported agent matrix no longer includes PSON-only agents.
 
 #### File Resource
 
@@ -79,7 +82,7 @@ The following issues track individual deprecation removals. The Release Manager 
 
 #### Network & HTTP
 
-- [ ] **[Legacy `Puppet::Network` HTTP APIs](https://github.com/OpenVoxProject/openvox/issues/341)** — Remove `Puppet::Network::HttpPool`, `Puppet::Network::HTTP::Connection`, and `format_to_mime` in favor of `Puppet.runtime[:http]` / `Puppet::HTTP::Client`. **High plugin ecosystem risk.**
+- [ ] **[Legacy `Puppet::Network` HTTP APIs](https://github.com/OpenVoxProject/openvox/issues/341)** — Remove `Puppet::Network::HttpPool`, `Puppet::Network::HTTP::Connection`, and `format_to_mime` in favor of `Puppet.runtime[:http]` / `Puppet::HTTP::Client`.
 
 #### Functions & PAL
 
@@ -89,8 +92,76 @@ The following issues track individual deprecation removals. The Release Manager 
 
 #### SSL & Utilities
 
-- [ ] **[`Puppet::SSL::Certificate` class](https://github.com/OpenVoxProject/openvox/issues/344)** — Deprecated in favor of `Puppet::SSL::SSLProvider`; remove compatibility class. **Medium-high plugin risk.**
+- [ ] **[`Puppet::SSL::Certificate` class](https://github.com/OpenVoxProject/openvox/issues/344)** — Deprecated in favor of `Puppet::SSL::SSLProvider`; remove compatibility class.
 - [ ] **[`Puppet::Util` environment wrapper helpers](https://github.com/OpenVoxProject/openvox/issues/342)** — Remove `get_env`, `get_environment`, `clear_environment`, `set_env`, `merge_environment`; use `ENV` directly or `withenv` for scoped overrides.
+
+### openfact
+
+#### Fact API
+
+- [ ] **[`ldapname` fact option and accessor](https://github.com/OpenVoxProject/openfact/issues/87)** — Remove `attr_accessor :ldapname` from `Facter::Util::Fact`, the `:ldapname` option extraction, and the collection-level forwarding to `extract_ldapname_option!`. Already warns at runtime. Migration: use fact name and modern custom fact metadata instead.
+
+#### Command Execution
+
+- [ ] **[`Facter::Core::Execution.exec`](https://github.com/OpenVoxProject/openfact/issues/88)** — Remove deprecated `exec` method; callers should use `execute` directly (migration: `exec(cmd)` → `execute(cmd, on_fail: nil)`).
+- [ ] **[`Facter::Util::Resolution` class-level `exec`/`which` exposure](https://github.com/OpenVoxProject/openfact/issues/89)** — Remove deprecated compatibility re-exposure of `which` and `exec` on `Facter::Util::Resolution`; callers should use `Facter::Core::Execution` directly. Coordinate removal with issue #88.
+
+#### Timeouts & Resolution
+
+- [ ] **[Legacy timeout option aliases in `Facter::Core::Execution.execute`](https://github.com/OpenVoxProject/openfact/issues/90)** — `time_limit` and `limit` are silently accepted as aliases for `timeout`. Proposed two-phase removal: add explicit deprecation warning in OpenVox 9, remove aliases in a subsequent major release.
+- [ ] **[`Resolvable#limit` compatibility bridge for `timeout`](https://github.com/OpenVoxProject/openfact/issues/91)** — `limit` exists as a historical compatibility alias for the `timeout` attribute on `LegacyFacter::Core::Resolvable`. Proposed two-phase removal: document/warn in OpenVox 9, remove or privatize in a subsequent major.
+
+### openvox-server
+
+#### Configuration
+
+- [ ] **[`master.allow-header-cert-info` setting](https://github.com/OpenVoxProject/openvox-server/issues/207)** — Remove the deprecated `master.allow-header-cert-info` key; only `authorization.allow-header-cert-info` will be honored. Already warns at startup. Migration is a straightforward config key rename.
+- [ ] **[`jruby-puppet.master-*` config aliases](https://github.com/OpenVoxProject/openvox-server/issues/211)** — Remove deprecated `master-conf-dir`, `master-code-dir`, `master-var-dir`, `master-run-dir`, and `master-log-dir` from the jruby-puppet schema; only the `server-*` equivalents will be accepted. Migration is a mechanical key rename. **Medium risk for deployments still using legacy `master-*` config keys.**
+
+#### Authorization
+
+- [ ] **[`puppet-admin` `client-whitelist` / `authorization-required` settings](https://github.com/OpenVoxProject/openvox-server/issues/208)** — Remove deprecated inline whitelist authorization from the `puppet-admin` section; authorization must be configured via `conf.d/auth.conf` rules. Already warns at startup.
+- [ ] **[`certificate-authority.certificate-status` `client-whitelist` / `authorization-required` settings](https://github.com/OpenVoxProject/openvox-server/issues/209)** — Remove deprecated whitelist access-control settings from the CA certificate-status section; authorization must come from `conf.d/auth.conf` only. Already warns at startup.
+- [ ] **[Client-whitelist authorization wrapper middleware](https://github.com/OpenVoxProject/openvox-server/issues/213)** — Remove `wrap-with-trapperkeeper-or-client-whitelist-authorization` compatibility shim in `ringutils`; all endpoints must use the authorization service path. Closely coupled to removal of the whitelist settings in issues #208 and #209. Proposed two-phase: warn in OpenVox 9, remove in next major.
+
+#### Certificate Authority
+
+- [ ] **[CA directory inside `ssldir` layout](https://github.com/OpenVoxProject/openvox-server/issues/210)** — Remove compatibility handling for the old `<ssldir>/ca` CA directory location; the migrated `/etc/puppetlabs/puppetserver/ca` layout will be required. Already warns at startup.
+
+#### Routing
+
+- [ ] **[Legacy routes service (`legacy-routes`)](https://github.com/OpenVoxProject/openvox-server/issues/212)** — Remove the legacy 3.x compatibility routing service and route rewrites. Proposed two-phase: add explicit startup warning in OpenVox 9, remove service in next major. Usage instrumentation recommended before final removal.
+
+#### JVM / Platform
+
+- [ ] **[JDK 8/9/10 support state](https://github.com/OpenVoxProject/openvox-server/issues/214)** — Currently classified as `:deprecated` with a runtime upgrade warning. Requires a policy decision: either formalize removal (treating 8/9/10 as unsupported) or update supported Java matrix. Coordinate with packaging and CI.
+
+### openvoxdb
+
+#### Configuration
+
+- [ ] **[Obsolete config key redirections](https://github.com/OpenVoxProject/openvoxdb/issues/203)** — Remove automatic silent redirection of obsolete config keys (`facts-blacklist` → `facts-blocklist`, `facts-blacklist-type` → `facts-blocklist-type`, `certificate-whitelist` → `certificate-allowlist`); reject obsolete keys with a clear startup error and migration message instead.
+- [ ] **[Retired config options and blocks still accepted](https://github.com/OpenVoxProject/openvoxdb/issues/204)** — `warn-retirements` currently logs warnings and ignores retired `[database]` keys (`classname`, `subprotocol`), the `[repl]` block, and others, while hard-failing only on `[global] url-prefix`. Move all retired options/blocks to consistent hard rejection.
+
+#### Command Processing
+
+- [ ] **[Old command versions](https://github.com/OpenVoxProject/openvoxdb/issues/209)** — Deprecated command payload versions are still accepted by the runtime processor (with a warning) even though the HTTP submission API rejects them. Retire deprecated versions from the command processor, aligning processing support with submission policy. Per the versioning policy, deprecated API versions should retire on the next major boundary.
+
+#### Database / JDBC
+
+- [ ] **[`jdbc/call-with-array-converted-query-rows`](https://github.com/OpenVoxProject/openvoxdb/issues/210)** — Remove explicitly deprecated JDBC helper; callers should use `call-with-query-rows` with explicit value conversions. Replacement API already exists.
+
+#### CLI
+
+- [ ] **[Benchmark CLI legacy options (`--rand-perc`, `--threads` alias)](https://github.com/OpenVoxProject/openvoxdb/issues/211)** — Remove deprecated `--rand-perc` flag (already hard-errors with a migration message) and the `--threads` alias for `--senders`.
+
+#### HTTP API
+
+- [ ] **[HTTP `X-Deprecation` endpoint wrapper](https://github.com/OpenVoxProject/openvoxdb/issues/213)** — `deprecated-app` helper in `http.clj` injects `X-Deprecation` response headers but has no active in-repo call sites. Audit dynamic route composition for any live use; if truly unused, remove dead scaffolding. Note: Puppet termini still consume `x-deprecation` headers, so coordinate any header policy change with terminus behavior.
+
+#### JVM / Platform
+
+- [ ] **[JDK 8/9/10 support state](https://github.com/OpenVoxProject/openvoxdb/issues/212)** — Currently classified as `:deprecated` with a runtime upgrade warning. Requires a policy decision: formalize removal (treating 8/9/10 as unsupported) or update the supported Java matrix. Mirrors the equivalent openvox-server decision (#214); align both.
 
 ---
 
