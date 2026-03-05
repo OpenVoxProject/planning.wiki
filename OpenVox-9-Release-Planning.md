@@ -170,7 +170,9 @@ The following issues track individual deprecation removals. The Release Manager 
 
 #### JVM / Platform
 
-- [ ] **[JDK 8/9/10 support state](https://github.com/OpenVoxProject/openvox-server/issues/214)** — Currently classified as `:deprecated` with a runtime upgrade warning. Requires a policy decision: either formalize removal (treating 8/9/10 as unsupported) or update supported Java matrix. Coordinate with packaging and CI.
+- [ ] **[JDK 8/9/10 support state](https://github.com/OpenVoxProject/openvox-server/issues/214)** — Currently classified as `:deprecated` with a runtime upgrade warning. Support for these versions has been defacto dropped, and only 17 and 21 are supported currently, but may need some additional cleanup in the code to remove old artifacts.
+- [ ] **[JDK 25 support]** - JRuby 10 only supports Java 21 and 25, so we will need to add and test support for it.
+- [ ] **[Drop JDK 17]** - JRuby 10 only supports Java 21 and 25, so we will have to drop Java 17 support from openvox-server.
 
 ### openvoxdb
 
@@ -198,8 +200,10 @@ The following issues track individual deprecation removals. The Release Manager 
 #### JVM / Platform
 
 - [ ] **[JDK 8/9/10 support state](https://github.com/OpenVoxProject/openvoxdb/issues/212)** — Currently classified as `:deprecated` with a runtime upgrade warning. Support for these versions has been defacto dropped, and only 17 and 21 are supported currently, but may need some additional cleanup in the code to remove old artifacts. Mirrors the equivalent openvox-server decision (#214); align both.
-- [ ] **[JDK 25 support]** - JRuby 10 only supports Java 21 and 25, so we will need to add and test support for it.
-- [ ] **[Drop JDK 17]** - JRuby 10 only supports Java 21 and 25, so we will have to drop Java 17 support from openvox-server.
+- [ ] **[JDK 25 support]** - openvox-server will require it, so we should add support for openvoxdb as well.
+- [ ] **[Drop JDK 17]** - openvox-server will be dropping it, so probably makes sense to drop it for openvoxdb as well.
+
+
 
 ---
 
