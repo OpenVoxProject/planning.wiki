@@ -68,7 +68,7 @@ The table below inventories versioned dependencies currently pinned in packaging
 
 ### Ruby 4.0 compatibility
 
-- [ ] Merge [openvox#311](https://github.com/OpenVoxProject/openvox/pull/311) — required for tests to pass under Ruby 4
+- [X] Merge [openvox#311](https://github.com/OpenVoxProject/openvox/pull/311) — required for tests to pass under Ruby 4
 - [ ] Audit and resolve new warning messages introduced by Ruby 4
 - [ ] Assess impact of `net/http` no longer supplying a default `Content-Type` header ([ruby/net-http#205](https://github.com/ruby/net-http/issues/205)) — affects report processors and anything using `net/http` to POST to external APIs without explicitly setting a Content-Type. A monkey-patch restoring the old behavior is a fallback option (precedent: `File.exists?`).
 - [ ] Update `openfact` gemspec — currently claims Ruby 2.5 compatibility, needs to reflect actual minimum ([openfact#44](https://github.com/OpenVoxProject/openfact/pull/44#issuecomment-3106466986))
