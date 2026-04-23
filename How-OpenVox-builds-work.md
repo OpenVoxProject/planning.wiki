@@ -34,6 +34,9 @@ Within these repos, you'll find the following rake tasks:
 The `puppet-runtime` repo should be tagged like `YYYY.MM.DD.R` where R is the particular release of it you are doing that day.  For example, if this is the second build I am tagging on February 20th, 2025, the tag would be `2025.02.20.2`.
 
 First, `puppet-runtime` is built and uploaded to the [puppet-runtime artifacts directory](https://artifacts.overlookinfratech.com/#puppet-runtime/). Then `openvox-agent` is built and uploaded to the [openvox-agent artifacts directory](https://artifacts.overlookinfratech.com/#openvox-agent/). In this last directory, the agent packages are stored, but these are unsigned.
+* Before doing an openvox-agent release, puppet-runtime should be released.
+* There is a [nightly workflow](https://github.com/OpenVoxProject/puppet-runtime/actions/workflows/components_update.yml) that raises PRs with updates
+* puppet-runtime provides some of our own gems, e.g. openfact, so please check if a new openfact release is required.
 
 Note that when creating a new release of the agent, you must [use the prepare release action](https://github.com/OpenVoxProject/openvox/actions/workflows/prepare_release.yml). This will handle bumping the version in `lib/puppet/version.rb` and run the appropriate machinery.
 
