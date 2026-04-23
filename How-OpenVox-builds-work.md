@@ -109,6 +109,17 @@ From the Cygwin terminal, clone the repo and build as described above. The platf
 
 Signing involves using the Overlook InfraTech code signing certificate. Talk to NickB if you need details here.
 
+### Aftercare
+
+The openvoxdb/server packages depend on the agent. After an agent release, we should bump the dependency version:
+
+* [openvox-server](https://github.com/OpenVoxProject/openvox-server/blob/main/resources/ext/ezbake.conf)
+* [openvoxdb](https://github.com/OpenVoxProject/openvoxdb/blob/main/resources/ext/ezbake.conf)
+
+The agent version is defined twice in each file
+
+The puppet-runtime repository also lists [openvox as a component](https://github.com/OpenVoxProject/puppet-runtime/blob/main/configs/components/rubygem-openvox.rb). This might look a bit confusing. This component is only used when building OpenBolt. After an openbolt gem release, puppet-runtime should be updated / the OpenBolt release should happen after puppet-runtime was updated. puppet-runtime has [a workflow that can be triggered to create a PR with all updates](https://github.com/OpenVoxProject/puppet-runtime/actions/workflows/components_update.yml).
+
 ## `openvox-server/openvoxdb`
 
 These are built using our modified version of [ezbake](https://github.com/openvoxproject/ezbake), which allows us to change the name of the packages.
