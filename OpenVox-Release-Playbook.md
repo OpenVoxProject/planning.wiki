@@ -8,7 +8,7 @@
 
 4. If there is a new version of [OpenFact](https://github.com/OpenVoxProject/openfact/releases) since the last release, use the same promote action to promote that version to the target branch as well.
 
-5. (Optional) Run the [Build openvox-agent](https://github.com/OpenVoxProject/openvox/actions/workflows/build.yml) action, giving it the branch name (`main` for OpenVox 9 or `8.x` for OpenVox 8). This will build unsigned test versions of the packages and uploads them to [the artifacts S3 bucket](https://artifacts.overlookinfratech.com/#openvox-agent/). You can find the version of the build by inspecting the "Upload output to S3" step in the build action for any of the platforms.
+5. (Optional) Run the [Build openvox-agent](https://github.com/OpenVoxProject/openvox/actions/workflows/build.yml) action, giving it the branch name (`main` for OpenVox 9 or `8.x` for OpenVox 8). This will build unsigned test versions of the packages and uploads them to [the artifacts S3 bucket](https://s3.osuosl.org/openvox-artifacts/index.html#openvox-agent/). You can find the version of the build by inspecting the "Upload output to S3" step in the build action for any of the platforms.
 
 6. (Optional) Ask the community to beta test these packages and highlight any issues so they can be fixed before release. If there are fixes needed, repeat the steps above as appropriate.
 
@@ -20,7 +20,7 @@
 
 10. Edit the release notes and add a short summary of the changes, and include a list of CVEs fixed. You will likely need to look at the changes in puppet-runtime and look at the changelog of each component to find if they include CVEs in order to generate this list. If you're unsure how to find this information, ask for help in the #sig-security channel.
 
-11. Run the [Build openvox-agent](https://github.com/OpenVoxProject/openvox/actions/workflows/build.yml) action. This builds all of the unsigned packages and uploads them to [the artifacts S3 bucket](https://artifacts.overlookinfratech.com/#openvox-agent/).
+11. Run the [Build openvox-agent](https://github.com/OpenVoxProject/openvox/actions/workflows/build.yml) action. This builds all of the unsigned packages and uploads them to [the artifacts S3 bucket](https://s3.osuosl.org/openvox-artifacts/index.html#openvox-agent/).
 
 12. Follow the [Sign and Release](#sign-and-release) process below.
 
@@ -32,7 +32,7 @@
     * If any of the openvoxproject clojure sub-components need updating, you'll need to do the whole process of building those in the [right order](https://github.com/OpenVoxProject/openvox-server/blob/396eac0b41f2b887ec136325aaaa7459f450ca59/tasks/build.rake#L30-L48) to avoid leiningen being cranky about differing dependency versions. Note that there is currently a circular dependency between clj-http-client and trapperkeeper-webserver-jetty10 around dependencies that are only for tests, but lein will still be unhappy and you may need to merge the bump of one of them with tests being red.
     * For OpenVox Server 8, note that we must remain on logback 1.3.x, ring-core 1.14.x, and Bouncy Castle 1.x (all of the various jars for org.bouncycastle).
 
-2. (Optional) Run the [Build openvox-server](https://github.com/OpenVoxProject/openvox-server/actions/workflows/build.yml) and [Build openvox-server - FIPS platforms](https://github.com/OpenVoxProject/openvox-server/actions/workflows/build_fips.yml) actions, giving it the branch name (`main` for OpenVox 9 or `8.x` for OpenVox 8). This will build unsigned test versions of the packages and uploads them to [the artifacts S3 bucket](https://artifacts.overlookinfratech.com/#openvox-server/). You can find the version of the build by inspecting the "Upload output to S3" step in the build action for any of the platforms.
+2. (Optional) Run the [Build openvox-server](https://github.com/OpenVoxProject/openvox-server/actions/workflows/build.yml) and [Build openvox-server - FIPS platforms](https://github.com/OpenVoxProject/openvox-server/actions/workflows/build_fips.yml) actions, giving it the branch name (`main` for OpenVox 9 or `8.x` for OpenVox 8). This will build unsigned test versions of the packages and uploads them to [the artifacts S3 bucket](https://s3.osuosl.org/openvox-artifacts/index.html#openvox-server/). You can find the version of the build by inspecting the "Upload output to S3" step in the build action for any of the platforms.
 
 6. (Optional) Ask the community to beta test these packages and highlight any issues so they can be fixed before release. If there are fixes needed, repeat the steps above as appropriate.
 
@@ -54,7 +54,7 @@
     * If any of the openvoxproject clojure sub-components need updating, you'll need to do the whole process of building those in the [right order](https://github.com/OpenVoxProject/openvoxdb/blob/da8b14f22374d623caa90aa6286bbe47e12d5340/rakelib/build.rake#L49-L60) to avoid leiningen being cranky about differing dependency versions.
     * For OpenVoxDB 8, note that we must remain on ring-core 1.14.x and Bouncy Castle 1.x (all of the various jars for org.bouncycastle).
 
-2. (Optional) Run the [Build openvoxdb](https://github.com/OpenVoxProject/openvoxdb/actions/workflows/build.yml) and [Build openvoxdb - FIPS platforms](https://github.com/OpenVoxProject/openvoxdb/actions/workflows/build_fips.yml) actions, giving it the branch name (`main` for OpenVox 9 or `8.x` for OpenVox 8). This will build unsigned test versions of the packages and uploads them to [the artifacts S3 bucket](https://artifacts.overlookinfratech.com/#openvoxdb/). You can find the version of the build by inspecting the "Upload output to S3" step in the build action for any of the platforms.
+2. (Optional) Run the [Build openvoxdb](https://github.com/OpenVoxProject/openvoxdb/actions/workflows/build.yml) and [Build openvoxdb - FIPS platforms](https://github.com/OpenVoxProject/openvoxdb/actions/workflows/build_fips.yml) actions, giving it the branch name (`main` for OpenVox 9 or `8.x` for OpenVox 8). This will build unsigned test versions of the packages and uploads them to [the artifacts S3 bucket](https://s3.osuosl.org/openvox-artifacts/index.html#openvoxdb/). You can find the version of the build by inspecting the "Upload output to S3" step in the build action for any of the platforms.
 
 6. (Optional) Ask the community to beta test these packages and highlight any issues so they can be fixed before release. If there are fixes needed, repeat the steps above as appropriate.
 
@@ -78,7 +78,7 @@
 
 3. Use the [promote action](https://github.com/OpenVoxProject/openbolt/actions/workflows/build.yml) to promote the version of puppet-runtime you just built into OpenBolt.
 
-4. (Optional) Run the [Build openbolt](https://github.com/OpenVoxProject/openbolt/actions/workflows/build.yml) action, giving it the branch name (`main`). This will build unsigned test versions of the packages and uploads them to [the artifacts S3 bucket](https://artifacts.overlookinfratech.com/#openbolt/). You can find the version of the build by inspecting the "Upload output to S3" step in the build action for any of the platforms.
+4. (Optional) Run the [Build openbolt](https://github.com/OpenVoxProject/openbolt/actions/workflows/build.yml) action, giving it the branch name (`main`). This will build unsigned test versions of the packages and uploads them to [the artifacts S3 bucket](https://s3.osuosl.org/openvox-artifacts/index.html#openbolt/). You can find the version of the build by inspecting the "Upload output to S3" step in the build action for any of the platforms.
 
 5. (Optional) Ask the community to beta test these packages and highlight any issues so they can be fixed before release. If there are fixes needed, repeat the steps above as appropriate.
 
@@ -88,7 +88,7 @@
 
 10. Edit the release notes and add a short summary of the changes, and include a list of CVEs fixed. You will likely need to look at the changes in puppet-runtime and look at the changelog of each component to find if they include CVEs in order to generate this list. If you're unsure how to find this information, ask for help in the #sig-security channel.
 
-11. Run the [Build openbolt](https://github.com/OpenVoxProject/openbolt/actions/workflows/build.yml) action. This builds all of the unsigned packages and uploads them to [the artifacts S3 bucket](https://artifacts.overlookinfratech.com/#openbolt/).
+11. Run the [Build openbolt](https://github.com/OpenVoxProject/openbolt/actions/workflows/build.yml) action. This builds all of the unsigned packages and uploads them to [the artifacts S3 bucket](https://s3.osuosl.org/openvox-artifacts/index.html#openbolt/).
 
 12. Follow the [Sign and Release](#sign-and-release) process below.
 
@@ -96,3 +96,14 @@
 
 ### Sign and Release
 
+Note: This repo has limited permissions on who can run things for security purposes. If you are not on the release team, ask a team member in #sig-release to do this process.
+
+1. Run the [Reset Test Repos](https://github.com/OpenVoxProject/openvox-release-infra/actions/workflows/reset-test.yml) action to make the [test repos](https://s3.osuosl.org/openvox-artifacts/index.html#repo_test/) match the current state of production repos.
+
+2. Run the [Release](https://github.com/OpenVoxProject/openvox-release-infra/actions/workflows/release.yml) action, leaving `Deploy to production` _**unchecked**_. This process will sign the packages and deploy them to the test repo, then verify that package managers can see the new packages.
+
+3. (Optional) The above process is fairly self-checking, but it is a good idea to do a manual check on a few platforms that the packages install cleanly. The `openvox*-release` release packages in the test repos (e.g. [openvox8-release-ubuntu24.04.deb](https://s3.osuosl.org/openvox-artifacts/repo_test/apt/openvox8-release-ubuntu24.04.deb)) are created to point to this test repo rather than the production repo to facilitate manual testing.
+
+4. Run the [Release](https://github.com/OpenVoxProject/openvox-release-infra/actions/workflows/release.yml) action, this time checking `Deploy to production`. This process will sign the packages and deploy them to the production repo, then verify that package managers can see the new packages.
+
+5. If there is a bug in the released version, release a new version. But if there is a problem with the deployment to the repos themselves and the repos are broken, follow the instructions in the (README)[https://github.com/OpenVoxProject/openvox-release-infra/blob/main/README.md] to perform a [rollback](https://github.com/OpenVoxProject/openvox-release-infra/actions/workflows/rollback.yml), or in the very worst cases if packages and big parts of the repo are gone, a [restore](https://github.com/OpenVoxProject/openvox-release-infra/actions/workflows/restore.yml).
