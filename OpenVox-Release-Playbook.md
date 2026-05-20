@@ -76,7 +76,7 @@
 
 2. Run [prepare](https://github.com/OpenVoxProject/puppet-runtime/actions/workflows/prepare_release.yml) -> [release](https://github.com/OpenVoxProject/puppet-runtime/actions/workflows/release.yml) -> [build](https://github.com/OpenVoxProject/puppet-runtime/actions/workflows/build.yml). Build `openbolt-runtime`
 
-3. Use the [promote action](https://github.com/OpenVoxProject/openbolt/actions/workflows/build.yml) to promote the version of puppet-runtime you just built into OpenBolt.
+3. Use the [promote action](https://github.com/OpenVoxProject/openbolt/actions/workflows/promote.yml) to promote the version of puppet-runtime you just built into OpenBolt.
 
 4. (Optional) Run the [Build openbolt](https://github.com/OpenVoxProject/openbolt/actions/workflows/build.yml) action, giving it the branch name (`main`). This will build unsigned test versions of the packages and uploads them to [the artifacts S3 bucket](https://s3.osuosl.org/openvox-artifacts/index.html#openbolt/). You can find the version of the build by inspecting the "Upload output to S3" step in the build action for any of the platforms.
 
