@@ -30,7 +30,7 @@
 
 1. Ensure all dependency bumps are merged in.
     * If any of the openvoxproject clojure sub-components need updating, you'll need to do the whole process of building those in the [right order](https://github.com/OpenVoxProject/openvox-server/blob/396eac0b41f2b887ec136325aaaa7459f450ca59/tasks/build.rake#L30-L48) to avoid leiningen being cranky about differing dependency versions. Note that there is currently a circular dependency between clj-http-client and trapperkeeper-webserver-jetty10 around dependencies that are only for tests, but lein will still be unhappy and you may need to merge the bump of one of them with tests being red.
-    * For OpenVox Server 8, note that we must remain on logback 1.3.x, ring-core 1.14.x, and Bouncy Castle 1.x (all of the various jars for org.bouncycastle).
+    * For OpenVox Server 8, note that we must remain on Bouncy Castle 1.x (all of the various jars for org.bouncycastle).
 
 2. (Optional) Run the [Build openvox-server](https://github.com/OpenVoxProject/openvox-server/actions/workflows/build.yml) and [Build openvox-server - FIPS platforms](https://github.com/OpenVoxProject/openvox-server/actions/workflows/build_fips.yml) actions, giving it the branch name (`main` for OpenVox 9 or `8.x` for OpenVox 8). This will build unsigned test versions of the packages and uploads them to [the artifacts S3 bucket](https://s3.osuosl.org/openvox-artifacts/index.html#openvox-server/). You can find the version of the build by inspecting the "Upload output to S3" step in the build action for any of the platforms.
 
@@ -52,7 +52,7 @@
 
 1. Ensure all dependency bumps are merged in.
     * If any of the openvoxproject clojure sub-components need updating, you'll need to do the whole process of building those in the [right order](https://github.com/OpenVoxProject/openvoxdb/blob/da8b14f22374d623caa90aa6286bbe47e12d5340/rakelib/build.rake#L49-L60) to avoid leiningen being cranky about differing dependency versions.
-    * For OpenVoxDB 8, note that we must remain on ring-core 1.14.x and Bouncy Castle 1.x (all of the various jars for org.bouncycastle).
+    * For OpenVoxDB 8, note that we must remain on Bouncy Castle 1.x (all of the various jars for org.bouncycastle).
 
 2. (Optional) Run the [Build openvoxdb](https://github.com/OpenVoxProject/openvoxdb/actions/workflows/build.yml) and [Build openvoxdb - FIPS platforms](https://github.com/OpenVoxProject/openvoxdb/actions/workflows/build_fips.yml) actions, giving it the branch name (`main` for OpenVox 9 or `8.x` for OpenVox 8). This will build unsigned test versions of the packages and uploads them to [the artifacts S3 bucket](https://s3.osuosl.org/openvox-artifacts/index.html#openvoxdb/). You can find the version of the build by inspecting the "Upload output to S3" step in the build action for any of the platforms.
 
