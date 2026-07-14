@@ -31,7 +31,7 @@ OpenVox 9 is a **platform support catch-up release**, not a feature release. New
 
 - openfact **5.6.1** is the version promoted into openvox `main` (i.e. into the 9 alphas).
 - CI now tests JRuby 10.0.5.0 (with Java 21) alongside JRuby 9.4.x (Java 17); JRuby 9.3 testing dropped.
-- The gemspec still claims Ruby `>= 2.5`; fixing that is still open ([#44](https://github.com/OpenVoxProject/openfact/pull/44)).
+- The gemspec still claims Ruby `>= 2.5`; fixing that is still open — [#69](https://github.com/OpenVoxProject/openfact/pull/69) (drop Ruby 2.5/2.6 from gemspec and CI) and [#44](https://github.com/OpenVoxProject/openfact/pull/44) (thor >= 1.5).
 
 ### openvox-server
 
@@ -118,7 +118,7 @@ Ruby 4.0.5 is bundled in the 9.0.0 alphas. Remaining items:
 - [X] Merge [openvox#311](https://github.com/OpenVoxProject/openvox/pull/311) — required for tests to pass under Ruby 4 (merged 2026-04-07)
 - [ ] Audit and resolve new warning messages introduced by Ruby 4
 - [ ] Assess impact of `net/http` no longer supplying a default `Content-Type` header ([ruby/net-http#205](https://github.com/ruby/net-http/issues/205)) — affects report processors and anything using `net/http` to POST to external APIs without explicitly setting a Content-Type. A monkey-patch restoring the old behavior is a fallback option (precedent: `File.exists?`).
-- [ ] Update `openfact` gemspec — currently claims Ruby 2.5 compatibility, needs to reflect actual minimum ([openfact#44](https://github.com/OpenVoxProject/openfact/pull/44#issuecomment-3106466986) — still open)
+- [ ] Update `openfact` gemspec — currently claims Ruby 2.5 compatibility, needs to reflect actual minimum. [openfact#69](https://github.com/OpenVoxProject/openfact/pull/69) drops Ruby 2.5/2.6 from the gemspec and CI (they have not actually worked since CI moved to Ruby 2.7+); related: [openfact#44](https://github.com/OpenVoxProject/openfact/pull/44#issuecomment-3106466986) (thor >= 1.5, has merge conflicts). Both still open.
 
 ### JRuby 10 (for openvox-server / openvoxdb)
 
