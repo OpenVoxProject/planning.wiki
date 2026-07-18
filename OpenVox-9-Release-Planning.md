@@ -13,7 +13,7 @@ OpenVox 9 is a **platform support catch-up release**, not a feature release. New
 
 ## Current Status (as of 2026-07-16)
 
-> **🎉 9.0.0-beta1 of openvox-agent, openvox-server, and openvoxdb shipped 2026-07-15** — the first pre-release of the complete stack, published as a set to the new `openvox9` repositories. Install the `openvox9-release` package from [apt.voxpupuli.org](https://apt.voxpupuli.org/) / [yum.voxpupuli.org](https://yum.voxpupuli.org/); macOS packages at [downloads.voxpupuli.org/mac/openvox9](https://downloads.voxpupuli.org/mac/openvox9/). (The Windows beta1 build is temporarily unsigned on OSUOSL pending a signing-pipeline fix.) Pre-release versions use a tilde (`9.0.0~beta1`) so they sort below the final 9.0.0; alpha installs must `dnf downgrade` to the beta.
+> **🎉 9.0.0-beta1 of openvox-agent, openvox-server, and openvoxdb shipped 2026-07-15** — the first pre-release of the complete stack, published as a set to the new `openvox9` repositories. Install the `openvox9-release` package from [apt.voxpupuli.org](https://apt.voxpupuli.org/) / [yum.voxpupuli.org](https://yum.voxpupuli.org/); macOS packages at [downloads.voxpupuli.org/mac/openvox9](https://downloads.voxpupuli.org/mac/openvox9/); and Windows packages at [downloads.voxpupuli.org/windows/openvox9](https://downloads.voxpupuli.org/windows/openvox9/). Pre-release versions use a tilde (`9.0.0~beta1`) so they sort below the final 9.0.0; alpha installs must `dnf downgrade` to the beta.
 
 ### openvox (agent)
 
