@@ -11,6 +11,7 @@
 * [[Build Status]]
 * [[The Tangled Web of OpenVox Clojure Project Dependencies]]
 * [[OpenVox 9 Release Planning]]
+* [[OpenVox 10 Release Planning]]
 
 
 ### Special Interest Groups [SIG]
