@@ -11,13 +11,13 @@ OpenVox 9 is a **platform support catch-up release**, not a feature release. New
 
 ---
 
-## Current Status (as of 2026-07-16)
+## Current Status (as of 2026-07-31)
 
-> **🎉 9.0.0-beta1 of openvox-agent, openvox-server, and openvoxdb shipped 2026-07-15** — the first pre-release of the complete stack, published as a set to the new `openvox9` repositories. Install the `openvox9-release` package from [apt.voxpupuli.org](https://apt.voxpupuli.org/) / [yum.voxpupuli.org](https://yum.voxpupuli.org/); macOS packages at [downloads.voxpupuli.org/mac/openvox9](https://downloads.voxpupuli.org/mac/openvox9/); and Windows packages at [downloads.voxpupuli.org/windows/openvox9](https://downloads.voxpupuli.org/windows/openvox9/). Pre-release versions use a tilde (`9.0.0~beta1`) so they sort below the final 9.0.0; alpha installs must `dnf downgrade` to the beta.
+> **🎉 9.0.0-beta1 of openvox-agent, openvox-server, and openvoxdb shipped 2026-07-15** — the first pre-release of the complete stack, published as a set to the new `openvox9` repositories. **openvox-server 9.0.0-beta2 followed on 2026-07-27**, bringing JRuby 10.1 (Ruby 4.0 semantics). Install the `openvox9-release` package from [apt.voxpupuli.org](https://apt.voxpupuli.org/) / [yum.voxpupuli.org](https://yum.voxpupuli.org/); macOS packages at [downloads.voxpupuli.org/mac/openvox9](https://downloads.voxpupuli.org/mac/openvox9/); and Windows packages at [downloads.voxpupuli.org/windows/openvox9](https://downloads.voxpupuli.org/windows/openvox9/). Pre-release versions use a tilde (`9.0.0~beta1`) so they sort below the final 9.0.0; alpha installs must `dnf downgrade` to the beta.
 
 ### openvox (agent)
 
-- `main` is now the OpenVox 9 development line; the `8.x` branch was split off for maintenance ([#425](https://github.com/OpenVoxProject/openvox/pull/425), [#428](https://github.com/OpenVoxProject/openvox/pull/428)). 8.27.0 and 8.28.0 have shipped from `8.x`.
+- `main` is now the OpenVox 9 development line; the `8.x` branch was split off for maintenance ([#425](https://github.com/OpenVoxProject/openvox/pull/425), [#428](https://github.com/OpenVoxProject/openvox/pull/428)). 8.27.0, 8.28.0, and 8.28.1 have shipped from `8.x`.
 - Pre-releases: [9.0.0-alpha1](https://github.com/OpenVoxProject/openvox/releases/tag/9.0.0-alpha1) (2026-05-21), [9.0.0-alpha2](https://github.com/OpenVoxProject/openvox/releases/tag/9.0.0-alpha2) (2026-06-10), **[9.0.0-beta1](https://github.com/OpenVoxProject/openvox/releases/tag/9.0.0-beta1) (2026-07-15)**.
 - **Ruby 4.0** ships in all 9.0 pre-releases via puppet-runtime (first in runtime `2026.05.20.1`; beta1 pins `2026.07.06.1`). The `agent-runtime-8.x` runtime project keeps 8.x on Ruby 3.2.11.
 - alpha2 picked up **OpenSSL 3.5.7** (15 CVE fixes) via runtime `2026.06.09.1`.
@@ -25,28 +25,28 @@ OpenVox 9 is a **platform support catch-up release**, not a feature release. New
 - New platform work in 9: `windows-msys2-x64` build ([#468](https://github.com/OpenVoxProject/openvox/pull/468); Ruby 4.0 builds use MSYS2 UCRT), Fedora 44 platform definitions ([#455](https://github.com/OpenVoxProject/openvox/pull/455)), EL 10 group-member management without libuser ([#476](https://github.com/OpenVoxProject/openvox/pull/476)).
 - JRuby 10.0.5.0 and 10.1.0.0 added to the openvox test matrix ([#463](https://github.com/OpenVoxProject/openvox/pull/463)).
 - Docs tooling switched from `puppet-strings` to `openvox-strings` ([#434](https://github.com/OpenVoxProject/openvox/pull/434)).
-- **Deprecation-removal progress (2026-07-02 – 07-07):** merged — `configprint` ([#374](https://github.com/OpenVoxProject/openvox/pull/374)), `pluginsync` ([#389](https://github.com/OpenVoxProject/openvox/pull/389)), `regsubst` encoding arg ([#391](https://github.com/OpenVoxProject/openvox/pull/391)), PAL script eval APIs ([#393](https://github.com/OpenVoxProject/openvox/pull/393)), env-wrapper warnings ([#417](https://github.com/OpenVoxProject/openvox/pull/417)), `source_permissions` un-deprecation ([#418](https://github.com/OpenVoxProject/openvox/pull/418)), `filetimeout` un-deprecation ([#419](https://github.com/OpenVoxProject/openvox/pull/419), merged 2026-07-07). Still open: [#348](https://github.com/OpenVoxProject/openvox/pull/348), [#384](https://github.com/OpenVoxProject/openvox/pull/384)/[#385](https://github.com/OpenVoxProject/openvox/pull/385), and [#170](https://github.com/OpenVoxProject/openvox/pull/170) (needs rework). All remain targeted for 9.0.0 GA (see Deprecations below).
+- **Deprecation-removal progress:** merged — `configprint` ([#374](https://github.com/OpenVoxProject/openvox/pull/374)), `pluginsync` ([#389](https://github.com/OpenVoxProject/openvox/pull/389)), `regsubst` encoding arg ([#391](https://github.com/OpenVoxProject/openvox/pull/391)), PAL script eval APIs ([#393](https://github.com/OpenVoxProject/openvox/pull/393)), env-wrapper warnings ([#417](https://github.com/OpenVoxProject/openvox/pull/417)), `source_permissions` un-deprecation ([#418](https://github.com/OpenVoxProject/openvox/pull/418)), `filetimeout` un-deprecation ([#419](https://github.com/OpenVoxProject/openvox/pull/419)), and **`puppet master` terminology sweep ([#348](https://github.com/OpenVoxProject/openvox/pull/348), merged 2026-07-30)**. Still open: [#384](https://github.com/OpenVoxProject/openvox/pull/384)/[#385](https://github.com/OpenVoxProject/openvox/pull/385) (hiera pair, awaiting review) and [#170](https://github.com/OpenVoxProject/openvox/pull/170) (needs rework). These remain targeted for 9.0.0 GA (see Deprecations below).
 - **⚠️ Reverted:** the `Puppet::SSL::Certificate` removal ([#394](https://github.com/OpenVoxProject/openvox/pull/394), merged 2026-07-03) **broke openvox-server in FIPS mode** and was reverted by [#531](https://github.com/OpenVoxProject/openvox/pull/531) (2026-07-07). The class is how the server populates `$trusted` without Ruby's OpenSSL library, which cannot be `require`d under FIPS. The removal is blocked until the server has a FIPS-safe alternative.
 - **Minimum Ruby version:** [#442](https://github.com/OpenVoxProject/openvox/pull/442) raised the gem floor to 3.3.0 (merged 2026-07-02), then [#519](https://github.com/OpenVoxProject/openvox/pull/519) (merged 2026-07-06) lowered it back to **3.2.0** — OpenVox 8 agents run Ruby 3.2 and execute plugin code synced from OpenVox 9 servers, so openvox code must stay Ruby 3.2-compatible.
 
 ### openfact
 
-- **openfact 5.7.0** (released 2026-07-12) is pinned into openvox 9.0.0-beta1.
-- Deprecation PRs merged 2026-07-13: `ldapname` removal ([#111](https://github.com/OpenVoxProject/openfact/pull/111)), timeout-alias warnings ([#114](https://github.com/OpenVoxProject/openfact/pull/114)), exec/which warnings ([#121](https://github.com/OpenVoxProject/openfact/pull/121)). [#115](https://github.com/OpenVoxProject/openfact/pull/115) (`Resolvable#limit` warning) is approved and awaiting merge.
-- CI now tests JRuby 10.0.5.0 (with Java 21) alongside JRuby 9.4.x (Java 17); JRuby 9.3 testing dropped.
-- The gemspec still claims Ruby `>= 2.5`; fixing that is still open — [#69](https://github.com/OpenVoxProject/openfact/pull/69) (drop Ruby 2.5/2.6 from gemspec and CI) and [#44](https://github.com/OpenVoxProject/openfact/pull/44) (thor >= 1.5).
+- **openfact 6.0.0 released 2026-07-31** — a major version with the 9-cycle breaking changes: `ldapname` removal ([#111](https://github.com/OpenVoxProject/openfact/pull/111)), timeout-alias warnings ([#114](https://github.com/OpenVoxProject/openfact/pull/114)), exec/which warnings ([#121](https://github.com/OpenVoxProject/openfact/pull/121)), `Resolvable#limit` warning ([#115](https://github.com/OpenVoxProject/openfact/pull/115), merged 2026-07-31), plus `search_path` now including common `$PATH` elements ([#138](https://github.com/OpenVoxProject/openfact/pull/138)).
+- **Gemspec floor fixed**: Ruby 2.5/2.6 dropped ([#69](https://github.com/OpenVoxProject/openfact/pull/69), merged 2026-07-15 — `required_ruby_version` is now `>= 3.0`) and thor `>= 1.5` ([#44](https://github.com/OpenVoxProject/openfact/pull/44), merged 2026-07-31). **All openfact deprecation work for 9 is complete.**
+- ⚠️ openvox `main` still pins **openfact 5.7.0** (what shipped in agent beta1) — 6.0.0 needs to be promoted into openvox for the next agent pre-release.
+- CI tests JRuby 10.x alongside JRuby 9.4.x; JRuby 9.3 testing dropped.
 
 ### openvox-server
 
-- **9.0.0-beta1 released 2026-07-15**; `main` has moved on to `9.1.0-SNAPSHOT`. An `8.x` maintenance branch exists (latest release: 8.14.1, 2026-06-24).
-- **✅ JRuby 10 landed** ([#468](https://github.com/OpenVoxProject/openvox-server/pull/468)): `jruby-utils 6.0.0` brings JRuby 10.0, compatible with Ruby 3.4 (up from JRuby 9.4 / Ruby 3.1). This was the release's largest open risk — resolved and shipping in beta1.
+- **9.0.0-beta2 released 2026-07-27** (beta1: 2026-07-15); `main` is `9.1.0-SNAPSHOT`. The `8.x` maintenance branch is at 8.15.2 (2026-07-27).
+- **✅ JRuby 10 landed** ([#468](https://github.com/OpenVoxProject/openvox-server/pull/468)) and has already advanced: `jruby-utils 7.0.0` ([#525](https://github.com/OpenVoxProject/openvox-server/pull/525), merged 2026-07-24) brings **JRuby 10.1.1.0 with Ruby 4.0 semantics** — the server-side Ruby now matches the agent's bundled Ruby 4.0. (beta1 shipped JRuby 10.0 / Ruby 3.4 via `jruby-utils 6.0.0`; beta2 ships JRuby 10.1 / Ruby 4.0.) This was the release's largest open risk — fully resolved.
 - **Packages run on Java 25 by default** (Java 21 on EL 8) — up from Java 17. Upgraders must do a full package upgrade so the new Java comes in; under Java 17 the service fails early with a `ClassNotFoundException` for `java.util.SequencedCollection`.
 - **Jetty 12 migration is complete** on `main` (and backported to `8.x` in [#320](https://github.com/OpenVoxProject/openvox-server/pull/320)): `trapperkeeper-webserver 12.0.3`, `logback 1.5.37`, `logback-access-jetty12 2.0.12`, `ring-core 1.15.5`.
 - Build environment moved to Alma 10 / Java 21 (`99c86727`); CI runs JDK 21 + 25.
 
 ### openvoxdb
 
-- **9.0.0-beta1 released 2026-07-15**; `main` has moved on to `9.1.0-SNAPSHOT`. An `8.x` maintenance branch exists (latest release: 8.14.1, 2026-06-24).
+- **9.0.0-beta1 released 2026-07-15**; `main` is `9.1.0-SNAPSHOT`. The `8.x` maintenance branch is at 8.15.0 (2026-07-22).
 - Runs on **Java 25 by default (Java 21 on EL 8)**, matching openvox-server.
 - **Tested against PostgreSQL 17 and 18** (up from 14 in OpenVox 8); the integration default (`ext/test-conf/pgver-default`) is still `11`.
 - Dependency refresh landed: `HikariCP 7.1.0`, `cheshire 6.2.0`, and the beaker stack is now `beaker ~> 7.6`.
@@ -76,9 +76,9 @@ Agent (+ openfact) could have been released first, then server/openvoxdb, and th
 
 ## Versioned Dependency Inventory
 
-The table below inventories versioned dependencies pinned in packaging-related files for `openvox-agent` (from `openvox/packaging`), `openvox-server`, and `openvoxdb`, with status as of 2026-07-16.
+The table below inventories versioned dependencies pinned in packaging-related files for `openvox-agent` (from `openvox/packaging`), `openvox-server`, and `openvoxdb`, with status as of 2026-07-31.
 
-| Product | Dependency | Version at planning time | Source | Target (v9) | Status (2026-07-16) | Notes |
+| Product | Dependency | Version at planning time | Source | Target (v9) | Status (2026-07-31) | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 | openvox-agent  | openssl gem constraint | `~> 3` | `openvox/Gemfile` | `3.5` | **Done at runtime level** — runtime ships OpenSSL 3.5.7; Gemfile constraint unchanged (`~> 3`, macOS only) | 3.5 is the latest LTS |
 | openvox-agent  | Ruby runtime (via `puppet-runtime`) | `puppet-runtime 2026.02.16.1` (`ruby-3.2.10`) | `openvox/packaging/configs/components/puppet-runtime.json`, `puppet-runtime/configs/projects/agent-runtime-main.rb`, `puppet-runtime/component_info.json` | `Ruby 4.0.x` | **Done** — beta1 pins runtime `2026.07.06.1` (Ruby 4.0); `agent-runtime-8.x` keeps 8.x on Ruby 3.2.11 | |
@@ -89,7 +89,7 @@ The table below inventories versioned dependencies pinned in packaging-related f
 | openvox-server | org.bouncycastle/bc-fips | `1.0.2.6` | `openvox-server/project.clj` | `2.1.2` | Unchanged | "Nice to have" — 1.x is still maintained and 2.x requires code changes |
 | openvox-server | org.bouncycastle/bcpkix-fips | `1.0.8` | `openvox-server/project.clj` | `2.1.10` | Unchanged | "Nice to have" — 1.x is still maintained and 2.x requires code changes |
 | openvox-server | org.bouncycastle/bctls-fips | `1.0.19` | `openvox-server/project.clj` | `2.1.22` | Unchanged | "Nice to have" — 1.x is still maintained and 2.x requires code changes |
-| openvox-server | JRuby runtime (via `jruby-utils` -> `jruby-deps`) | `jruby-utils 5.3.6` (JRuby 9.4.x) | `openvox-server/project.clj` | JRuby 10.x (requires updated `jruby-deps` / `jruby-utils`) | **✅ Done** — `jruby-utils 6.0.0` / JRuby 10.0 ([#468](https://github.com/OpenVoxProject/openvox-server/pull/468)), shipped in 9.0.0-beta1 | Was the largest risk area — resolved |
+| openvox-server | JRuby runtime (via `jruby-utils` -> `jruby-deps`) | `jruby-utils 5.3.6` (JRuby 9.4.x) | `openvox-server/project.clj` | JRuby 10.x (requires updated `jruby-deps` / `jruby-utils`) | **✅ Done** — `jruby-utils 7.0.0` / JRuby 10.1.1.0 with Ruby 4.0 semantics ([#525](https://github.com/OpenVoxProject/openvox-server/pull/525)), in 9.0.0-beta2; beta1 had JRuby 10.0 ([#468](https://github.com/OpenVoxProject/openvox-server/pull/468)) | Was the largest risk area — resolved |
 | openvox-server | cheshire | `5.13.0` | [openvox-server/project.clj](https://github.com/OpenVoxProject/openvox-server/blob/main/project.clj) and other sub-component project.clj | `6.x` | **Done** — 6.2.0 on `main` | |
 | openvox-server | logback | `1.3.16` | openvox-server/project.clj and other sub-component project.clj | `1.5.x` | **Done** — 1.5.37, plus `logback-access-jetty12 2.0.12` (Jetty 12 migration complete, also backported to 8.x) | |
 | openvox-server | logstash-logback-encoder | `7.4` | openvox-server/project.clj and other sub-component project.clj | `9.0` | Partial — upgraded to 9.0 then **downgraded to 8.1** (`ecd5d7b2`) | |
@@ -122,7 +122,8 @@ Ruby 4.0.5 is bundled in the 9.0.0 alphas. Remaining items:
 - [X] Merge [openvox#311](https://github.com/OpenVoxProject/openvox/pull/311) — required for tests to pass under Ruby 4 (merged 2026-04-07)
 - [ ] Audit and resolve new warning messages introduced by Ruby 4
 - [ ] Assess impact of `net/http` no longer supplying a default `Content-Type` header ([ruby/net-http#205](https://github.com/ruby/net-http/issues/205)) — affects report processors and anything using `net/http` to POST to external APIs without explicitly setting a Content-Type. A monkey-patch restoring the old behavior is a fallback option (precedent: `File.exists?`).
-- [ ] Update `openfact` gemspec — currently claims Ruby 2.5 compatibility, needs to reflect actual minimum. [openfact#69](https://github.com/OpenVoxProject/openfact/pull/69) drops Ruby 2.5/2.6 from the gemspec and CI (they have not actually worked since CI moved to Ruby 2.7+); related: [openfact#44](https://github.com/OpenVoxProject/openfact/pull/44#issuecomment-3106466986) (thor >= 1.5, has merge conflicts). Both still open.
+- [X] Update `openfact` gemspec — done: [openfact#69](https://github.com/OpenVoxProject/openfact/pull/69) (merged 2026-07-15) drops Ruby 2.5/2.6; `required_ruby_version` is now `>= 3.0`. [openfact#44](https://github.com/OpenVoxProject/openfact/pull/44) (thor >= 1.5) merged 2026-07-31. Both released in openfact 6.0.0.
+- [ ] Promote **openfact 6.0.0** into openvox (`packaging/configs/components/openfact.json` still pins 5.7.0) for the next agent pre-release.
 
 ### JRuby 10 (for openvox-server / openvoxdb) — ✅ COMPLETE
 
@@ -133,7 +134,7 @@ Formerly the largest risk area for the release; **resolved and shipping in 9.0.0
 - [X] `jruby-utils 6.0.0` (JRuby 10.0) adopted in openvox-server ([openvox-server#468](https://github.com/OpenVoxProject/openvox-server/pull/468)) — JRuby 10.0 is compatible with Ruby 3.4, up from JRuby 9.4 / Ruby 3.1
 - [X] JDK side: packages run Java 25 by default (Java 21 on EL 8), up from Java 17; JRuby 10 supports only Java 21 and 25
 
-Remaining follow-up: none blocking 9.0. JRuby 10.1 (expected to support Ruby 4.0 semantics) is a candidate for a later 9.x or 10.x update.
+Remaining follow-up: none. **JRuby 10.1.1.0 (Ruby 4.0 semantics) landed via `jruby-utils 7.0.0`** ([openvox-server#525](https://github.com/OpenVoxProject/openvox-server/pull/525), merged 2026-07-24) and ships in server 9.0.0-beta2 — the server-side Ruby level now matches the agent's bundled Ruby 4.0.
 
 ### Deprecations
 
@@ -141,13 +142,13 @@ The following tables inventory individual deprecation removals being considered 
 
 > Items resolved as **"Deferred to OpenVox 10"** have moved to the [[OpenVox 10 Release Planning]] page (tentative — that list will be re-confirmed when the 10 cycle opens).
 
-> **Status as of 2026-07-16:** openvox merged — #374, #389, #391, #393, #417, #418, #419. **#394 (`Puppet::SSL::Certificate`) merged and was then reverted in [#531](https://github.com/OpenVoxProject/openvox/pull/531): it broke openvox-server in FIPS mode.** openfact merged 2026-07-13 — #111, #114, #121; #115 is approved and awaiting merge. Still open: openvox #348, #384, #385, and #170 (needs rework or a superseding PR) — **9.0.0-beta1 shipped without these four**; they remain targeted to land before 9.0.0 GA.
+> **Status as of 2026-07-31:** openvox merged — #374, #389, #391, #393, #417, #418, #419, and #348 (2026-07-30). **#394 (`Puppet::SSL::Certificate`) merged and was then reverted in [#531](https://github.com/OpenVoxProject/openvox/pull/531): it broke openvox-server in FIPS mode.** **openfact is complete** — #111, #114, #121 (2026-07-13), #115 (2026-07-31); all released in openfact 6.0.0. Still open: openvox **#384, #385** (hiera pair, awaiting review) and **#170** (needs rework or a superseding PR); these remain targeted to land before 9.0.0 GA.
 
 ### openvox
 
 | Deprecation | Details | Resolution | PR | Notes |
 | --- | --- | --- | --- | --- |
-| [`puppet master` terminology](https://github.com/OpenVoxProject/openvox/issues/347) | Replace remaining `puppet master` references in CLI help, face descriptions, indirector text, reference docs, API endpoint docs, man pages, and localization template. Runtime compatibility code (`:master` run mode, settings aliases, route compatibility) and acceptance test role identifiers are excluded. | Accepted | [#348](https://github.com/OpenVoxProject/openvox/pull/348) (open) | Low functional risk (docs/strings only). Scoped from upstream puppetlabs/puppet#9572. |
+| [`puppet master` terminology](https://github.com/OpenVoxProject/openvox/issues/347) | Replace remaining `puppet master` references in CLI help, face descriptions, indirector text, reference docs, API endpoint docs, man pages, and localization template. Runtime compatibility code (`:master` run mode, settings aliases, route compatibility) and acceptance test role identifiers are excluded. | Accepted | [#348](https://github.com/OpenVoxProject/openvox/pull/348) (**merged 2026-07-30**) | Low functional risk (docs/strings only). Scoped from upstream puppetlabs/puppet#9572. |
 | [`configprint` setting](https://github.com/OpenVoxProject/openvox/issues/337) | Remove `--configprint` in favor of `puppet config`. | Accepted | [#374](https://github.com/OpenVoxProject/openvox/pull/374) (**merged 2026-07-02**) | |
 | [`Puppet::Indirector::Hiera` terminus](https://github.com/OpenVoxProject/openvox/issues/332) | Remove class; use `Puppet::DataBinding.indirection.terminus(:hiera)`. | Accepted | [#384](https://github.com/OpenVoxProject/openvox/pull/384) (open) | Hiera 3 artifact; functionally superseded since Hiera 5 was introduced. Tightly coupled to the data-binding settings deprecation below. |
 | [Data-binding settings](https://github.com/OpenVoxProject/openvox/issues/338) | Remove `data_binding_terminus` and `environment_data_provider` settings; Hiera 5 is the supported path. | Accepted | [#385](https://github.com/OpenVoxProject/openvox/pull/385) (open) | |
@@ -167,7 +168,7 @@ The following tables inventory individual deprecation removals being considered 
 | [`ldapname` fact option and accessor](https://github.com/OpenVoxProject/openfact/issues/87) | Remove `attr_accessor :ldapname` from `Facter::Util::Fact`, the `:ldapname` option extraction, and collection-level forwarding. Already warns at runtime. Migration: use fact name and modern custom fact metadata. | Accepted | [#111](https://github.com/OpenVoxProject/openfact/pull/111) (**merged 2026-07-13**) | |
 | [`Facter::Core::Execution.exec`](https://github.com/OpenVoxProject/openfact/issues/88) + [`Facter::Util::Resolution` `exec`/`which`](https://github.com/OpenVoxProject/openfact/issues/89) | Runtime deprecation warnings added in 9; removals deferred. | Warn in 9; removal deferred to OpenVox 10 | [#121](https://github.com/OpenVoxProject/openfact/pull/121) (**merged 2026-07-13**) | Removal ([#113](https://github.com/OpenVoxProject/openfact/pull/113)) tracked on [[OpenVox 10 Release Planning]]. |
 | [Legacy timeout aliases in `execute`](https://github.com/OpenVoxProject/openfact/issues/90) | `time_limit` and `limit` silently accepted as aliases for `timeout`. Proposed two-phase: add deprecation warning in OpenVox 9, remove aliases in a subsequent major. | Accepted (warn in 9, remove in 10) | [#114](https://github.com/OpenVoxProject/openfact/pull/114) (**merged 2026-07-13**) | |
-| [`Resolvable#limit` compatibility bridge](https://github.com/OpenVoxProject/openfact/issues/91) | `limit` is a historical alias for `timeout` on `LegacyFacter::Core::Resolvable`. Proposed two-phase: document/warn in OpenVox 9, remove or privatize in a subsequent major. | Accepted (warn in 9, remove in 10) | [#115](https://github.com/OpenVoxProject/openfact/pull/115) (open, **approved** — awaiting merge) | |
+| [`Resolvable#limit` compatibility bridge](https://github.com/OpenVoxProject/openfact/issues/91) | `limit` is a historical alias for `timeout` on `LegacyFacter::Core::Resolvable`. Proposed two-phase: document/warn in OpenVox 9, remove or privatize in a subsequent major. | Accepted (warn in 9, remove in 10) | [#115](https://github.com/OpenVoxProject/openfact/pull/115) (**merged 2026-07-31**) | |
 
 ### openvox-server
 
@@ -208,8 +209,8 @@ Recommendation: same as openvox-server — reject Clojure code changes for OpenV
 
 ## Open Questions
 
-- **GA timing:** beta1 of the full stack is out (2026-07-15). Remaining before GA: land the four open openvox deprecation PRs (#348, #384, #385, #170), gather beta feedback (especially mixed 8/9 fleets and the Java 25/21 upgrade path), and fix the Windows signing pipeline.
-- **Deprecation removals before GA:** Still to land: #348, #384, #385, #170 (needs rework), and openfact #115/#69/#44. The `Puppet::SSL::Certificate` removal (#394) was reverted (#531, FIPS breakage) and is off the 9.0 list.
+- **GA timing:** beta1 of the full stack is out (2026-07-15; server beta2 2026-07-27). Remaining before GA: land the hiera pair (#384/#385), resolve #170, promote openfact 6.0.0 into the agent, and gather beta feedback (especially mixed 8/9 fleets and the Java 25/21 upgrade path).
+- **Deprecation removals before GA:** Still to land: #384, #385, and #170 (needs rework). openfact is complete. The `Puppet::SSL::Certificate` removal (#394) was reverted (#531, FIPS breakage) and is off the 9.0 list.
 - **FIPS coverage gap:** #394 passed openvox CI but broke openvox-server only in FIPS mode — nothing in the agent-side PR pipeline exercises the server's FIPS profile. Worth considering a cross-repo FIPS smoke test before GA.
 - **Timelines:** TBD by the Release Manager
 
@@ -218,7 +219,9 @@ Recommendation: same as openvox-server — reject Clojure code changes for OpenV
 ## Release Notes Candidates
 
 - **Ruby 4.0** is now the bundled AIO Ruby (Ruby 3.2 remains on the 8.x line). OpenSSL is now **3.5.x LTS**. The openvox gem supports Ruby **>= 3.2** (kept low for OpenVox 8 agent pluginsync compatibility; [#519](https://github.com/OpenVoxProject/openvox/pull/519)).
-- **openvox-server runs JRuby 10.0** (Ruby 3.4-compatible, up from JRuby 9.4 / Ruby 3.1; [openvox-server#468](https://github.com/OpenVoxProject/openvox-server/pull/468)).
+- **openvox-server runs JRuby 10.1 with Ruby 4.0 semantics** (up from JRuby 9.4 / Ruby 3.1; [openvox-server#468](https://github.com/OpenVoxProject/openvox-server/pull/468), [#525](https://github.com/OpenVoxProject/openvox-server/pull/525)) — the server-side Ruby now matches the agent's bundled Ruby 4.0.
+- **openfact 6.0.0**: `ldapname` fact option removed; `search_path` now includes common `$PATH` elements ([openfact#138](https://github.com/OpenVoxProject/openfact/pull/138)); deprecation warnings added for `exec`/`which`, timeout aliases, and `Resolvable#limit` ahead of removal in OpenVox 10.
+- Remaining `puppet master` terminology replaced with `server` across CLI help, docs, and man pages ([openvox#348](https://github.com/OpenVoxProject/openvox/pull/348)).
 - **openvox-server and openvoxdb run on Java 25 by default** (Java 21 on EL 8), up from Java 17. Upgraders should do a full package upgrade and verify `update-alternatives --display java` points at 21+; Java 17 fails early with a `SequencedCollection` ClassNotFoundException.
 - **openvoxdb is tested against PostgreSQL 17 and 18**, up from 14.
 - **New `openvox9` package repositories** — install the `openvox9-release` package from apt/yum.voxpupuli.org. Pre-releases use tilde versioning (`9.0.0~beta1`) so the final 9.0.0 upgrades cleanly; alpha installs must downgrade to the beta.
