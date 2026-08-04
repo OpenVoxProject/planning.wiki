@@ -11,7 +11,7 @@ OpenVox 9 is a **platform support catch-up release**, not a feature release. New
 
 ---
 
-## Current Status (as of 2026-08-02)
+## Current Status (as of 2026-08-04)
 
 > **🎉 9.0.0-beta1 of openvox-agent, openvox-server, and openvoxdb shipped 2026-07-15** — the first pre-release of the complete stack, published as a set to the new `openvox9` repositories. **openvox-server 9.0.0-beta2 followed on 2026-07-27**, bringing JRuby 10.1 (Ruby 4.0 semantics). Install the `openvox9-release` package from [apt.voxpupuli.org](https://apt.voxpupuli.org/) / [yum.voxpupuli.org](https://yum.voxpupuli.org/); macOS packages at [downloads.voxpupuli.org/mac/openvox9](https://downloads.voxpupuli.org/mac/openvox9/); and Windows packages at [downloads.voxpupuli.org/windows/openvox9](https://downloads.voxpupuli.org/windows/openvox9/). Pre-release versions use a tilde (`9.0.0~beta1`) so they sort below the final 9.0.0; alpha installs must `dnf downgrade` to the beta.
 
@@ -25,7 +25,8 @@ OpenVox 9 is a **platform support catch-up release**, not a feature release. New
 - New platform work in 9: `windows-msys2-x64` build ([#468](https://github.com/OpenVoxProject/openvox/pull/468); Ruby 4.0 builds use MSYS2 UCRT), Fedora 44 platform definitions ([#455](https://github.com/OpenVoxProject/openvox/pull/455)), EL 10 group-member management without libuser ([#476](https://github.com/OpenVoxProject/openvox/pull/476)).
 - JRuby 10.0.5.0 and 10.1.0.0 added to the openvox test matrix ([#463](https://github.com/OpenVoxProject/openvox/pull/463)).
 - Docs tooling switched from `puppet-strings` to `openvox-strings` ([#434](https://github.com/OpenVoxProject/openvox/pull/434)).
-- **Deprecation-removal progress:** merged — `configprint` ([#374](https://github.com/OpenVoxProject/openvox/pull/374)), `pluginsync` ([#389](https://github.com/OpenVoxProject/openvox/pull/389)), `regsubst` encoding arg ([#391](https://github.com/OpenVoxProject/openvox/pull/391)), PAL script eval APIs ([#393](https://github.com/OpenVoxProject/openvox/pull/393)), env-wrapper warnings ([#417](https://github.com/OpenVoxProject/openvox/pull/417)), `source_permissions` un-deprecation ([#418](https://github.com/OpenVoxProject/openvox/pull/418)), `filetimeout` un-deprecation ([#419](https://github.com/OpenVoxProject/openvox/pull/419)), **`puppet master` terminology sweep ([#348](https://github.com/OpenVoxProject/openvox/pull/348), merged 2026-07-30)**, and **hiera indirector removal ([#384](https://github.com/OpenVoxProject/openvox/pull/384), merged 2026-07-31)**. Still open: [#385](https://github.com/OpenVoxProject/openvox/pull/385) (data-binding settings — #384's partner, awaiting review) and [#170](https://github.com/OpenVoxProject/openvox/pull/170) (needs rework or a scope decision). These are the last two deprecation items before GA (see Deprecations below).
+- **✅ Deprecation removals: COMPLETE (2026-08-03).** Every accepted item has merged — `configprint` ([#374](https://github.com/OpenVoxProject/openvox/pull/374)), `pluginsync` ([#389](https://github.com/OpenVoxProject/openvox/pull/389)), `regsubst` encoding arg ([#391](https://github.com/OpenVoxProject/openvox/pull/391)), PAL script eval APIs ([#393](https://github.com/OpenVoxProject/openvox/pull/393)), env-wrapper warnings ([#417](https://github.com/OpenVoxProject/openvox/pull/417)), `source_permissions` un-deprecation ([#418](https://github.com/OpenVoxProject/openvox/pull/418)), `filetimeout` un-deprecation ([#419](https://github.com/OpenVoxProject/openvox/pull/419)), `puppet master` terminology sweep ([#348](https://github.com/OpenVoxProject/openvox/pull/348)), hiera indirector ([#384](https://github.com/OpenVoxProject/openvox/pull/384)), data-binding settings ([#385](https://github.com/OpenVoxProject/openvox/pull/385), 2026-08-03), and filebucket-checksum retrieval ([#170](https://github.com/OpenVoxProject/openvox/pull/170), reworked and merged 2026-08-03). The only exception is the FIPS-blocked #394 revert (below).
+- **Pre-RC fixes landed (2026-08-02 – 08-04):** catalog-for-this-node validation ([#568](https://github.com/OpenVoxProject/openvox/pull/568)), bashism removal from pre/post-install scripts ([#573](https://github.com/OpenVoxProject/openvox/pull/573)), Deferred-function resolution fix ([#350](https://github.com/OpenVoxProject/openvox/pull/350)), openvoxserver-ca 3.3.0 in the server ([openvox-server#546](https://github.com/OpenVoxProject/openvox-server/pull/546)).
 - **⚠️ Reverted:** the `Puppet::SSL::Certificate` removal ([#394](https://github.com/OpenVoxProject/openvox/pull/394), merged 2026-07-03) **broke openvox-server in FIPS mode** and was reverted by [#531](https://github.com/OpenVoxProject/openvox/pull/531) (2026-07-07). The class is how the server populates `$trusted` without Ruby's OpenSSL library, which cannot be `require`d under FIPS. The removal is blocked until the server has a FIPS-safe alternative.
 - **Minimum Ruby version:** [#442](https://github.com/OpenVoxProject/openvox/pull/442) raised the gem floor to 3.3.0 (merged 2026-07-02), then [#519](https://github.com/OpenVoxProject/openvox/pull/519) (merged 2026-07-06) lowered it back to **3.2.0** — OpenVox 8 agents run Ruby 3.2 and execute plugin code synced from OpenVox 9 servers, so openvox code must stay Ruby 3.2-compatible.
 
@@ -76,9 +77,9 @@ Agent (+ openfact) could have been released first, then server/openvoxdb, and th
 
 ## Versioned Dependency Inventory
 
-The table below inventories versioned dependencies pinned in packaging-related files for `openvox-agent` (from `openvox/packaging`), `openvox-server`, and `openvoxdb`, with status as of 2026-07-31.
+The table below inventories versioned dependencies pinned in packaging-related files for `openvox-agent` (from `openvox/packaging`), `openvox-server`, and `openvoxdb`, with status as of 2026-08-04.
 
-| Product | Dependency | Version at planning time | Source | Target (v9) | Status (2026-07-31) | Notes |
+| Product | Dependency | Version at planning time | Source | Target (v9) | Status (2026-08-04) | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 | openvox-agent  | openssl gem constraint | `~> 3` | `openvox/Gemfile` | `3.5` | **Done at runtime level** — runtime ships OpenSSL 3.5.7; Gemfile constraint unchanged (`~> 3`, macOS only) | 3.5 is the latest LTS |
 | openvox-agent  | Ruby runtime (via `puppet-runtime`) | `puppet-runtime 2026.02.16.1` (`ruby-3.2.10`) | `openvox/packaging/configs/components/puppet-runtime.json`, `puppet-runtime/configs/projects/agent-runtime-main.rb`, `puppet-runtime/component_info.json` | `Ruby 4.0.x` | **Done** — beta1 pins runtime `2026.07.06.1` (Ruby 4.0); `agent-runtime-8.x` keeps 8.x on Ruby 3.2.11 | |
@@ -142,7 +143,7 @@ The following tables inventory individual deprecation removals being considered 
 
 > Items resolved as **"Deferred to OpenVox 10"** have moved to the [[OpenVox 10 Release Planning]] page (tentative — that list will be re-confirmed when the 10 cycle opens).
 
-> **Status as of 2026-08-02:** openvox merged — #374, #389, #391, #393, #417, #418, #419, #348 (2026-07-30), and #384 (2026-07-31). **#394 (`Puppet::SSL::Certificate`) merged and was then reverted in [#531](https://github.com/OpenVoxProject/openvox/pull/531): it broke openvox-server in FIPS mode.** **openfact is complete** — #111, #114, #121 (2026-07-13), #115 (2026-07-31); all released in openfact 6.0.0. Still open: openvox **#385** (data-binding settings, #384's partner — awaiting review) and **#170** (needs rework or a scope decision); the last two deprecation items before 9.0.0 GA.
+> **✅ Status as of 2026-08-04: the OpenVox 9 deprecation program is complete.** All accepted openvox removals merged — #374, #389, #391, #393, #417, #418, #419, #348, #384, #385 (2026-08-03), and #170 (2026-08-03). **openfact is complete** — #111, #114, #121, #115; all released in openfact 6.0.0. The single exception: **#394 (`Puppet::SSL::Certificate`) merged and was then reverted in [#531](https://github.com/OpenVoxProject/openvox/pull/531)** — it broke openvox-server in FIPS mode and stays blocked (tracked on [[OpenVox 10 Release Planning]]).
 
 ### openvox
 
@@ -151,8 +152,8 @@ The following tables inventory individual deprecation removals being considered 
 | [`puppet master` terminology](https://github.com/OpenVoxProject/openvox/issues/347) | Replace remaining `puppet master` references in CLI help, face descriptions, indirector text, reference docs, API endpoint docs, man pages, and localization template. Runtime compatibility code (`:master` run mode, settings aliases, route compatibility) and acceptance test role identifiers are excluded. | Accepted | [#348](https://github.com/OpenVoxProject/openvox/pull/348) (**merged 2026-07-30**) | Low functional risk (docs/strings only). Scoped from upstream puppetlabs/puppet#9572. |
 | [`configprint` setting](https://github.com/OpenVoxProject/openvox/issues/337) | Remove `--configprint` in favor of `puppet config`. | Accepted | [#374](https://github.com/OpenVoxProject/openvox/pull/374) (**merged 2026-07-02**) | |
 | [`Puppet::Indirector::Hiera` terminus](https://github.com/OpenVoxProject/openvox/issues/332) | Remove class; use `Puppet::DataBinding.indirection.terminus(:hiera)`. | Accepted | [#384](https://github.com/OpenVoxProject/openvox/pull/384) (**merged 2026-07-31**) | Hiera 3 artifact; functionally superseded since Hiera 5 was introduced. Tightly coupled to the data-binding settings deprecation below. |
-| [Data-binding settings](https://github.com/OpenVoxProject/openvox/issues/338) | Remove `data_binding_terminus` and `environment_data_provider` settings; Hiera 5 is the supported path. | Accepted | [#385](https://github.com/OpenVoxProject/openvox/pull/385) (open) | |
-| [`file { content => <checksum> }` filebucket retrieval](https://github.com/OpenVoxProject/openvox/issues/335) | Remove implicit filebucket retrieval via checksum literals in `content`. Migration: use static catalogs or explicit `source`. | Accepted | [#170](https://github.com/OpenVoxProject/openvox/pull/170) (open; **needs rework** — CI red with 10 spec failures + a duplicate-`elsif` lint after merging a year of `main` drift; likely to be superseded by a fresh PR) | jay7x strongly supports removal: "highly confusing feature." The magic string matching makes it impossible to set file content that looks like a checksum. There's a possibility that this might be intermingled with other functionality and not trivial to remove. |
+| [Data-binding settings](https://github.com/OpenVoxProject/openvox/issues/338) | Remove `data_binding_terminus` and `environment_data_provider` settings; Hiera 5 is the supported path. | Accepted | [#385](https://github.com/OpenVoxProject/openvox/pull/385) (**merged 2026-08-03**) | |
+| [`file { content => <checksum> }` filebucket retrieval](https://github.com/OpenVoxProject/openvox/issues/335) | Remove implicit filebucket retrieval via checksum literals in `content`. Migration: use static catalogs or explicit `source`. | Accepted | [#170](https://github.com/OpenVoxProject/openvox/pull/170) (**merged 2026-08-03** after in-place rework by the contributor) | jay7x strongly supports removal: "highly confusing feature." The magic string matching made it impossible to set file content that looks like a checksum. |
 | [`source_permissions` parameter](https://github.com/OpenVoxProject/openvox/issues/340) | Deprecated in favor of explicit `owner`, `group`, and `mode`; remove from `file` type. | Un-deprecate | [#418](https://github.com/OpenVoxProject/openvox/pull/418) (**merged 2026-07-04**) | Remove the deprecation warning; feature is still in use. Windows fix is also needed but does not need to land first. |
 | [`pluginsync` setting](https://github.com/OpenVoxProject/openvox/issues/339) | Remove setting and document final default behavior for plugin distribution. | Accepted | [#389](https://github.com/OpenVoxProject/openvox/pull/389) (**merged 2026-07-03**) | Setting appears to be dead code — not used anywhere anymore. Removal should be straightforward. |
 | [Fine-grained `filetimeout` control](https://github.com/OpenVoxProject/openvox/issues/345) | Remove fine-grained numeric values; only coarse on/off semantics supported. | Un-deprecate | [#419](https://github.com/OpenVoxProject/openvox/pull/419) (**merged 2026-07-07**) | Was deprecated in favor of JRuby timers, but will be useful again as OpenVox moves away from the JVM. |
@@ -170,38 +171,14 @@ The following tables inventory individual deprecation removals being considered 
 | [Legacy timeout aliases in `execute`](https://github.com/OpenVoxProject/openfact/issues/90) | `time_limit` and `limit` silently accepted as aliases for `timeout`. Proposed two-phase: add deprecation warning in OpenVox 9, remove aliases in a subsequent major. | Accepted (warn in 9, remove in 10) | [#114](https://github.com/OpenVoxProject/openfact/pull/114) (**merged 2026-07-13**) | |
 | [`Resolvable#limit` compatibility bridge](https://github.com/OpenVoxProject/openfact/issues/91) | `limit` is a historical alias for `timeout` on `LegacyFacter::Core::Resolvable`. Proposed two-phase: document/warn in OpenVox 9, remove or privatize in a subsequent major. | Accepted (warn in 9, remove in 10) | [#115](https://github.com/OpenVoxProject/openfact/pull/115) (**merged 2026-07-31**) | |
 
-### openvox-server
+### openvox-server / openvoxdb
 
-Recommendation: reject all Clojure code changes for OpenVox 9. No one on the team has deep Clojure expertise, and we are discussing moving these components to Ruby in a future release. Dependency/platform items are kept open.
+All Clojure-code deprecation cleanups were **rejected for OpenVox 9** (no deep Clojure expertise on the team; a future move of these components toward Ruby is under discussion). Those items now live on the [[OpenVox 10 Release Planning]] page under "Parked Clojure-code deprecations." The platform items were kept in 9 and completed:
 
-| Deprecation | Details | Resolution | PR | Notes |
-| --- | --- | --- | --- | --- |
-| [`master.allow-header-cert-info`](https://github.com/OpenVoxProject/openvox-server/issues/207) | Remove deprecated `master.allow-header-cert-info` key; only `authorization.allow-header-cert-info` honored. Already warns at startup. Migration: config key rename. | Rejected | | Clojure code change; defer to post-rewrite. |
-| [`jruby-puppet.master-*` config aliases](https://github.com/OpenVoxProject/openvox-server/issues/211) | Remove `master-conf-dir`, `master-code-dir`, `master-var-dir`, `master-run-dir`, `master-log-dir` from schema; only `server-*` equivalents accepted. | Rejected | | Clojure code change; defer to post-rewrite. silug notes this deprecation has no user-visible runtime warning — only code comments. |
-| [`puppet-admin` `client-whitelist`](https://github.com/OpenVoxProject/openvox-server/issues/208) | Remove deprecated inline whitelist authorization from `puppet-admin`; require `conf.d/auth.conf`. Already warns at startup. | Rejected | | Clojure code change; defer to post-rewrite. |
-| [CA `certificate-status` `client-whitelist`](https://github.com/OpenVoxProject/openvox-server/issues/209) | Remove deprecated whitelist access-control from CA certificate-status section; require `conf.d/auth.conf`. Already warns at startup. | Rejected | | Clojure code change; defer to post-rewrite. |
-| [Client-whitelist wrapper middleware](https://github.com/OpenVoxProject/openvox-server/issues/213) | Remove `wrap-with-trapperkeeper-or-client-whitelist-authorization` shim in ringutils. Closely coupled to #208 and #209. | Rejected | | Clojure code change; defer to post-rewrite. |
-| [CA directory inside `ssldir`](https://github.com/OpenVoxProject/openvox-server/issues/210) | Remove compatibility handling for old `<ssldir>/ca` CA directory location; require migrated `/etc/puppetlabs/puppetserver/ca` layout. Already warns at startup. | Rejected | | Clojure code change; defer to post-rewrite. High risk for environments that haven't run CA migration. |
-| [Legacy routes service](https://github.com/OpenVoxProject/openvox-server/issues/212) | Remove legacy 3.x compatibility routing service and route rewrites. | Rejected | | Clojure code change; defer to post-rewrite. "Soft" deprecation — inferred from code comments, no explicit runtime warning. High risk for older agent traffic. |
-| [JDK 8/9/10 support state](https://github.com/OpenVoxProject/openvox-server/issues/214) | Currently classified as `:deprecated` with runtime warning. Support already effectively removed — only newer JDKs work. Cleanup of stale deprecation code/messages. | | | nmburgan confirms support is already gone; a startup check refuses to run on unsupported JDKs. Mostly code cleanup. |
-| JDK 25 support | JRuby 10 only supports Java 21 and 25; need to add and test JDK 25 support. | **Done on `main`** | | Java 25 in CI and marked supported (`733d76b6`, `9bf43b33`). |
-| Drop JDK 17 | JRuby 10 only supports Java 21 and 25; will need to drop JDK 17 support. | **Done on `main`** | | `main` CI matrix is JDK 21 + 25 only; build environment moved to Alma 10 / Java 21 (`99c86727`). |
-
-### openvoxdb
-
-Recommendation: same as openvox-server — reject Clojure code changes for OpenVox 9; defer to post-rewrite.
-
-| Deprecation | Details | Resolution | PR | Notes |
-| --- | --- | --- | --- | --- |
-| [Obsolete config key redirections](https://github.com/OpenVoxProject/openvoxdb/issues/203) | Stop silent redirection of obsolete keys (`facts-blacklist` -> `facts-blocklist`, etc.); reject with clear startup error. | Rejected | | Clojure code change; defer to post-rewrite. |
-| [Retired config options still accepted](https://github.com/OpenVoxProject/openvoxdb/issues/204) | `warn-retirements` logs warnings for retired `[database]` keys, `[repl]` block, etc. but still accepts them. Move to consistent hard rejection. | Rejected | | Clojure code change; defer to post-rewrite. |
-| [Old command versions](https://github.com/OpenVoxProject/openvoxdb/issues/209) | Deprecated command payload versions still accepted by runtime processor (with warning) even though HTTP API rejects them. Retire from command processor. | Rejected | | Clojure code change; defer to post-rewrite. silug notes: "might make sense to let this die with the Clojure implementation." |
-| [`jdbc/call-with-array-converted-query-rows`](https://github.com/OpenVoxProject/openvoxdb/issues/210) | Remove deprecated JDBC helper; use `call-with-query-rows` with explicit conversions. | Rejected | | Clojure code change; defer to post-rewrite. |
-| [Benchmark CLI `--rand-perc` / `--threads`](https://github.com/OpenVoxProject/openvoxdb/issues/211) | Remove deprecated `--rand-perc` flag and `--threads` alias for `--senders`. | Rejected | | Clojure code change; defer to post-rewrite. `--threads` deprecated in v8.2.0, `--rand-perc` in v8.5.0. |
-| [HTTP `X-Deprecation` endpoint wrapper](https://github.com/OpenVoxProject/openvoxdb/issues/213) | `deprecated-app` helper injects `X-Deprecation` headers but has no active in-repo call sites. Possibly dead code since 2015. | Rejected | | Clojure code change; defer to post-rewrite. Puppet termini still consume `x-deprecation` headers — coordinate if removing. |
-| [JDK 8/9/10 support state](https://github.com/OpenVoxProject/openvoxdb/issues/212) | Currently `:deprecated` with runtime warning. Support already effectively dropped. Mirrors openvox-server #214. | | | Align with openvox-server decision. |
-| JDK 25 support | openvox-server will require it; add support for openvoxdb as well. | **Done on `main`** | | CI runs JDK 21 + 25. |
-| Drop JDK 17 | openvox-server will be dropping it; drop for openvoxdb as well. | **Done on `main`** | | CI matrix is JDK 21 + 25 only. |
+| Item | Resolution | Notes |
+| --- | --- | --- |
+| JDK 25 support (server + db) | **✅ Done** | JRuby 10 supports only Java 21 and 25. Packages run Java 25 by default (Java 21 on EL 8); CI runs JDK 21 + 25. |
+| Drop JDK 17 (server + db) | **✅ Done** | CI matrices are JDK 21 + 25 only; build environment moved to Alma 10 / Java 21 (`99c86727`). |
 
 
 
@@ -209,9 +186,9 @@ Recommendation: same as openvox-server — reject Clojure code changes for OpenV
 
 ## Open Questions
 
-- **Release candidate readiness:** the remaining scope items are [#385](https://github.com/OpenVoxProject/openvox/pull/385) (last mergeable deprecation removal, awaiting review) and a **go/no-go decision on [#170](https://github.com/OpenVoxProject/openvox/pull/170)** (rework/supersede for 9, or defer to 10) — an RC should not be cut with an accepted breaking change still undecided, since landing it after RC invalidates RC testing. Also decide whether to take a final puppet-runtime refresh before tagging.
-- **Deprecation removals before GA:** Still to land: #385 and the #170 decision. openfact is complete. The `Puppet::SSL::Certificate` removal (#394) was reverted (#531, FIPS breakage) and is off the 9.0 list.
-- **FIPS coverage gap:** #394 passed openvox CI but broke openvox-server only in FIPS mode — nothing in the agent-side PR pipeline exercises the server's FIPS profile. Worth considering a cross-repo FIPS smoke test before GA.
+- **✅ 9.0 code scope is complete (2026-08-03)** — every accepted deprecation removal and the pre-RC fix list have merged. The next step is tagging a **release candidate**.
+- **Before tagging the RC:** decide whether to take a final puppet-runtime refresh — `2026.08.02.2` was released 2026-08-02 but openvox `main` still pins `2026.07.16.1`. Freshest crypto/gem state argues for promoting it and freezing there through GA.
+- **FIPS coverage gap:** #394 passed openvox CI but broke openvox-server only in FIPS mode — nothing in the agent-side PR pipeline exercises the server's FIPS profile. Recommend at minimum a manual FIPS-mode server test against the RC build before GA.
 - **Timelines:** TBD by the Release Manager
 
 ---
@@ -225,6 +202,9 @@ Recommendation: same as openvox-server — reject Clojure code changes for OpenV
 - **openvox-server and openvoxdb run on Java 25 by default** (Java 21 on EL 8), up from Java 17. Upgraders should do a full package upgrade and verify `update-alternatives --display java` points at 21+; Java 17 fails early with a `SequencedCollection` ClassNotFoundException.
 - **openvoxdb is tested against PostgreSQL 17 and 18**, up from 14.
 - **New `openvox9` package repositories** — install the `openvox9-release` package from apt/yum.voxpupuli.org. Pre-releases use tilde versioning (`9.0.0~beta1`) so the final 9.0.0 upgrades cleanly; alpha installs must downgrade to the beta.
+- The `data_binding_terminus` and `environment_data_provider` settings and the Hiera 3 indirector terminus have been removed; Hiera 5 is the supported path ([#384](https://github.com/OpenVoxProject/openvox/pull/384), [#385](https://github.com/OpenVoxProject/openvox/pull/385)).
+- `file { content => '<checksum>' }` no longer triggers implicit filebucket retrieval — file content that looks like a checksum is now managed literally ([#170](https://github.com/OpenVoxProject/openvox/pull/170)). Use static catalogs or explicit `source` for bucket-backed content.
+- Agents now validate that a received catalog was compiled for this node ([#568](https://github.com/OpenVoxProject/openvox/pull/568)).
 - The `--configprint` option has been removed; use `puppet config print` ([#374](https://github.com/OpenVoxProject/openvox/pull/374)).
 - The `pluginsync` setting has been removed (dead code; [#389](https://github.com/OpenVoxProject/openvox/pull/389)).
 - The ignored fifth "encoding" argument to `regsubst()` has been removed ([#391](https://github.com/OpenVoxProject/openvox/pull/391)).

@@ -43,6 +43,35 @@ These were reviewed in the OpenVox 9 community discussion (2026-04-14) and resol
 | --- | --- |
 | [`Puppet::SSL::Certificate` class](https://github.com/OpenVoxProject/openvox/issues/344) | Removed in the 9 cycle ([#394](https://github.com/OpenVoxProject/openvox/pull/394)) and **reverted within days** ([#531](https://github.com/OpenVoxProject/openvox/pull/531)): openvox-server uses this code path to populate `$trusted` without the Ruby `OpenSSL` library, and `require 'openssl'` does not work under FIPS. Removal stays blocked until the server has a FIPS-safe alternative (or a post-rewrite server no longer needs it). Related lesson: agent-side CI does not exercise the server's FIPS profile. |
 
+## Parked Clojure-code deprecations (post-rewrite backlog)
+
+These openvox-server and openvoxdb deprecation cleanups were **rejected for OpenVox 9** (community discussion, 2026-04-14): no one on the team has deep Clojure expertise, and the project is discussing moving these components to Ruby. They are parked behind that conversation — if a rewrite happens, most of this dies with the Clojure implementation; if not, they need a fresh go/no-go for 10.
+
+### openvox-server
+
+| Deprecation | Details | Notes |
+| --- | --- | --- |
+| [`master.allow-header-cert-info`](https://github.com/OpenVoxProject/openvox-server/issues/207) | Remove deprecated `master.allow-header-cert-info` key; only `authorization.allow-header-cert-info` honored. Already warns at startup. Migration: config key rename. | |
+| [`jruby-puppet.master-*` config aliases](https://github.com/OpenVoxProject/openvox-server/issues/211) | Remove `master-conf-dir`, `master-code-dir`, `master-var-dir`, `master-run-dir`, `master-log-dir` from schema; only `server-*` equivalents accepted. | silug notes this deprecation has no user-visible runtime warning — only code comments. |
+| [`puppet-admin` `client-whitelist`](https://github.com/OpenVoxProject/openvox-server/issues/208) | Remove deprecated inline whitelist authorization from `puppet-admin`; require `conf.d/auth.conf`. Already warns at startup. | |
+| [CA `certificate-status` `client-whitelist`](https://github.com/OpenVoxProject/openvox-server/issues/209) | Remove deprecated whitelist access-control from CA certificate-status section; require `conf.d/auth.conf`. Already warns at startup. | |
+| [Client-whitelist wrapper middleware](https://github.com/OpenVoxProject/openvox-server/issues/213) | Remove `wrap-with-trapperkeeper-or-client-whitelist-authorization` shim in ringutils. | Closely coupled to #208 and #209. |
+| [CA directory inside `ssldir`](https://github.com/OpenVoxProject/openvox-server/issues/210) | Remove compatibility handling for old `<ssldir>/ca` CA directory location; require migrated `/etc/puppetlabs/puppetserver/ca` layout. Already warns at startup. | High risk for environments that haven't run CA migration. |
+| [Legacy routes service](https://github.com/OpenVoxProject/openvox-server/issues/212) | Remove legacy 3.x compatibility routing service and route rewrites. | "Soft" deprecation — inferred from code comments, no explicit runtime warning. High risk for older agent traffic. |
+| [JDK 8/9/10 support state](https://github.com/OpenVoxProject/openvox-server/issues/214) | Stale `:deprecated` classification with runtime warning; support is already effectively removed (a startup check refuses unsupported JDKs). | Mostly code/message cleanup. |
+
+### openvoxdb
+
+| Deprecation | Details | Notes |
+| --- | --- | --- |
+| [Obsolete config key redirections](https://github.com/OpenVoxProject/openvoxdb/issues/203) | Stop silent redirection of obsolete keys (`facts-blacklist` -> `facts-blocklist`, etc.); reject with clear startup error. | |
+| [Retired config options still accepted](https://github.com/OpenVoxProject/openvoxdb/issues/204) | `warn-retirements` logs warnings for retired `[database]` keys, `[repl]` block, etc. but still accepts them. Move to consistent hard rejection. | |
+| [Old command versions](https://github.com/OpenVoxProject/openvoxdb/issues/209) | Deprecated command payload versions still accepted by runtime processor (with warning) even though HTTP API rejects them. Retire from command processor. | silug notes: "might make sense to let this die with the Clojure implementation." |
+| [`jdbc/call-with-array-converted-query-rows`](https://github.com/OpenVoxProject/openvoxdb/issues/210) | Remove deprecated JDBC helper; use `call-with-query-rows` with explicit conversions. | |
+| [Benchmark CLI `--rand-perc` / `--threads`](https://github.com/OpenVoxProject/openvoxdb/issues/211) | Remove deprecated `--rand-perc` flag and `--threads` alias for `--senders`. | `--threads` deprecated in v8.2.0, `--rand-perc` in v8.5.0. |
+| [HTTP `X-Deprecation` endpoint wrapper](https://github.com/OpenVoxProject/openvoxdb/issues/213) | `deprecated-app` helper injects `X-Deprecation` headers but has no active in-repo call sites. Possibly dead code since 2015. | Puppet termini still consume `x-deprecation` headers — coordinate if removing. |
+| [JDK 8/9/10 support state](https://github.com/OpenVoxProject/openvoxdb/issues/212) | Stale `:deprecated` classification; support already effectively dropped. Mirrors openvox-server #214. | |
+
 ## Feature candidates
 
 OpenVox 9 deliberately deferred features; this is where they start queueing. **None of these are accepted — they are requests to evaluate.**
@@ -53,8 +82,7 @@ OpenVox 9 deliberately deferred features; this is where they start queueing. **N
 
 ## Bigger conversations (no decisions made)
 
-- **Server implementation language.** The recurring discussion about moving openvox-server/openvoxdb components from Clojure toward Ruby. All the Clojure-code deprecation cleanups **rejected for 9** (see the openvox-server and openvoxdb tables on [[OpenVox 9 Release Planning]]) are parked behind this conversation.
-- **JRuby 10.1.** OpenVox 9 ships JRuby 10.0 (Ruby 3.4 semantics); JRuby 10.1 is expected to bring Ruby 4.0 semantics and is a candidate for a later 9.x or 10.x server update.
+- **Server implementation language.** The recurring discussion about moving openvox-server/openvoxdb components from Clojure toward Ruby. The Clojure-code deprecation cleanups **rejected for 9** (see "Parked Clojure-code deprecations" above) are parked behind this conversation.
 - **r10k maintenance debt.** r10k is unmaintained and pins `jwt` and `fast_gettext` (and friends) in puppet-runtime. A decision is needed: adopt, replace, or vendor around it.
 - **openbolt gem refresh.** Deferred from 9: `rubyzip` 3.x (needs `winrm-fs` update or replacement), `ruby_smb` 3.x, `faraday-follow_redirects` 0.5 (needs `puppet_forge` update), `connection_pool` 3.x (behavior change). See the dependency inventory on [[OpenVox 9 Release Planning]].
 - **Ruby support floor.** OpenVox 9 keeps the gem floor at Ruby 3.2 for 8.x-agent pluginsync compatibility. When 8.x agents leave support, 10 can raise the floor.
