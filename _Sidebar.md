@@ -13,6 +13,7 @@
 * [[OpenVox 9 Release Planning]]
 * [[OpenVox 10 Release Planning]]
 * [[Metrics and tracing overhaul]]
+  * [[OpenVox Server Metrics Dependency Architecture]]
   * [[OpenVox Server OpenTelemetry Logging & Tracing for OpenVox Server]]
 
 
