@@ -11,4 +11,5 @@ All potential alternatives for dropwizard 3
 
 ## See also
 
-[[OpenVox Server Metrics Dependency Architecture]]
+* [[OpenVox Server Metrics Dependency Architecture]]
+* [[OpenVox Server OpenTelemetry Logging & Tracing for OpenVox Server]]
