@@ -102,6 +102,8 @@ Note: This repo has limited permissions on who can run things for security purpo
 
 2. Run the [Release](https://github.com/OpenVoxProject/openvox-release-infra/actions/workflows/release.yml) action, leaving `Deploy to production` _**unchecked**_. This process will sign the packages and deploy them to the test repo, then verify that package managers can see the new packages.
 
+**A note on versions**: Sometimes we publish alpha/beta/rc packages. The git tags are always in the schema of `X.Z.Y-(alpha|beta|rc\d)`. The package names are `X.Z.Y~(alpha|beta|rc\d)`. (so dash vs tilde). The input for the release workflow expects a package name, so use the version number with `~`. You can also check https://s3.osuosl.org/openvox-artifacts/index.html#openvox-agent/ to figure out the correct names.
+
 3. (Optional) The above process is fairly self-checking, but it is a good idea to do a manual check on a few platforms that the packages install cleanly. The `openvox*-release` release packages in the test repos (e.g. [openvox8-release-ubuntu24.04.deb](https://s3.osuosl.org/openvox-artifacts/repo_test/apt/openvox8-release-ubuntu24.04.deb)) are created to point to this test repo rather than the production repo to facilitate manual testing.
 
 4. Run the [Release](https://github.com/OpenVoxProject/openvox-release-infra/actions/workflows/release.yml) action, this time checking `Deploy to production`. This process will sign the packages and deploy them to the production repo, then verify that package managers can see the new packages.
