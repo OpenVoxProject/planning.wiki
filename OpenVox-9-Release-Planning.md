@@ -62,7 +62,7 @@ OpenVox 9 is a **platform support catch-up release**, not a feature release. New
 - **[9.0.0-rc1](https://github.com/OpenVoxProject/openvoxdb/releases/tag/9.0.0-rc1) released 2026-09-09** (beta1: 2026-07-15); `main` is `9.1.0-SNAPSHOT`. The `8.x` maintenance branch is at 8.16.0 (2026-09-08).
 - New in rc1: configuration options to filter facts out in the OpenVoxDB termini ([#502](https://github.com/OpenVoxProject/openvoxdb/pull/502)), the PuppetDB → OpenVoxDB rebrand in docs ([#452](https://github.com/OpenVoxProject/openvoxdb/pull/452)), EZbake 4.1.0 ([#518](https://github.com/OpenVoxProject/openvoxdb/pull/518)), and CI on Ruby 4.0 ([#326](https://github.com/OpenVoxProject/openvoxdb/pull/326)).
 - Runs on **Java 25 by default (Java 21 on EL 8)**, matching openvox-server.
-- **Tested against PostgreSQL 17 and 18** (up from 14 in OpenVox 8); the integration default (`ext/test-conf/pgver-default`) is still `11`.
+- **Tested against PostgreSQL 15, 16, and 18** in CI (`main.yml` runs PG 18, `daily.yml` runs PG 15 and 16; no PG 17 job); the integration default (`ext/test-conf/pgver-default`) is still `11`.
 - Dependency refresh landed: `HikariCP 7.1.0`, `cheshire 6.2.0`, `bcpkix-jdk18on 1.86`, `logback 1.6.4`, and the beaker stack is now `beaker ~> 7.6`.
 
 ### Documentation
@@ -119,7 +119,7 @@ The table below inventories versioned dependencies pinned in packaging-related f
 | openvoxdb | org.bouncycastle/bcpkix-fips | `1.0.8` | `openvoxdb/project.clj` | `2.1.10` | Unchanged (1.0.13 in [#549](https://github.com/OpenVoxProject/openvoxdb/pull/549), open) | "Nice to have" — 1.x is still maintained and 2.x requires code changes |
 | openvoxdb | org.bouncycastle/bctls-fips | `1.0.19` | `openvoxdb/project.clj` | `2.1.22`| Unchanged (1.0.25 in [#550](https://github.com/OpenVoxProject/openvoxdb/pull/550), open) | "Nice to have" — 1.x is still maintained and 2.x requires code changes |
 | openvoxdb | beaker stack constraints | `beaker ~> 6.0`, `beaker-hostgenerator ~> 2.4`, `beaker-puppet ~> 4.0` | `openvoxdb/Gemfile` | `beaker 7.x`, `beaker-hostgenerator 3.x`, `beaker-puppet 4.4+` | Mostly done — `beaker ~> 7.6` landed; **`beaker-puppet` still `~> 4.0`** | |
-| openvoxdb | integration default PostgreSQL major | `11` | `openvoxdb/ext/test-conf/pgver-default` | `18` (current major) | Partial — tested against PG 17 and 18 (up from 14); **`pgver-default` still `11`** | |
+| openvoxdb | integration default PostgreSQL major | `11` | `openvoxdb/ext/test-conf/pgver-default` | `18` (current major) | Partial — CI tests PG 15, 16, and 18; **`pgver-default` still `11`** | |
 | openvoxdb | com.zaxxer:hikaricp | `5.1.0` | openvoxdb/project.clj | `7.x` | **Done** — 7.1.0 | |
 | openvoxdb | org.bouncycastle/bcpkix, bcprov, bcutil, bctls | `1.83` | openvoxdb/project.clj (some of these are transient deps) | `2.73.10` | Still 1.x (now `bcpkix-jdk18on 1.86`) | 2.x LTS requires code changes; "nice to have" since 1.x is still maintained. |
 | openvoxdb | cheshire | `5.13.0` | openvoxdb/project.clj and other sub-component project.clj | `6.x` | **Done** — 6.2.0 | |
@@ -219,7 +219,7 @@ All Clojure-code deprecation cleanups were **rejected for OpenVox 9** (no deep C
 - **openfact 6.0.0**: `ldapname` fact option removed; `search_path` now includes common `$PATH` elements ([openfact#138](https://github.com/OpenVoxProject/openfact/pull/138)); deprecation warnings added for `exec`/`which`, timeout aliases, and `Resolvable#limit` ahead of removal in OpenVox 10.
 - Remaining `puppet master` terminology replaced with `server` across CLI help, docs, and man pages ([openvox#348](https://github.com/OpenVoxProject/openvox/pull/348)).
 - **openvox-server and openvoxdb run on Java 25 by default** (Java 21 on EL 8), up from Java 17. Upgraders should do a full package upgrade and verify `update-alternatives --display java` points at 21+; Java 17 fails early with a `SequencedCollection` ClassNotFoundException.
-- **openvoxdb is tested against PostgreSQL 17 and 18**, up from 14.
+- **openvoxdb is tested against PostgreSQL 15, 16, and 18.**
 - **The `reports` setting now defaults to `none`** (was `store`). The server still accepts report submissions but stores nothing unless `reports` is set explicitly ([openvox#583](https://github.com/OpenVoxProject/openvox/pull/583)).
 - **openvox-server only serves filebucket reads to `pp_cli_auth` certificates** ([openvox-server#549](https://github.com/OpenVoxProject/openvox-server/pull/549)). Agents keep `head` and `put` to store backups, but reading bucket content now requires the `pp_cli_auth` extension, so one agent can no longer retrieve content another node backed up. See the central-filebucket documentation ([openvox#585](https://github.com/OpenVoxProject/openvox/pull/585)).
 - The AIO runtime no longer ships the vendored Java keystore (`/opt/puppetlabs/puppet/ssl/puppet-cacerts`). openvox-server falls back to the PEM CA bundle for `include_system_store` trust ([openvox#593](https://github.com/OpenVoxProject/openvox/pull/593), [openvox-server#558](https://github.com/OpenVoxProject/openvox-server/pull/558)).
