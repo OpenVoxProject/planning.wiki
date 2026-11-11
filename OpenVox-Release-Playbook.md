@@ -1,3 +1,7 @@
+## Release Train
+
+**check the [Vanagon](https://github.com/OpenVoxProject/planning/wiki/OpenVox-Release-Playbook#how-does-vanagon-work) section first if you aren't familiar with our build environment**
+
 ### OpenVox Agent
 
 The flowchart looks like this. Some parts of it are already automated. Read the full section first before starting a release.
