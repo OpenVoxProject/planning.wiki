@@ -126,3 +126,28 @@ Note: This repo has limited permissions on who can run things for security purpo
 6. Either wait for the voxpupuli.org mirrors to sync (they do every hour), or trigger a sync. If you have SSH access to the mirror, you can run the `~/reposync` script to do this on demand. Be aware there is no locking mechanism, so if the cron jobs kick in at the same time, you might see errors, but it seems to be harmless when it happens.
 
 7. If `openvox-agent` or `openbolt` was released, update the version numbers and checksums in [OpenVoxProject/homebrew-openvox](https://github.com/OpenVoxProject/homebrew-openvox/tree/main/Casks)
+
+### How does Vanagon work
+
+[Vanagon](https://github.com/OpenVoxProject/vanagon) is a build tool, originally written by Puppet/Perforce. It's designed to provide a unified DSL for compiling projects for various platforms. It provides various output formats. We always build a project in the target environment. That means if we want to build for Debian 13 amd64, we do this in a suitable Container or VM. We currently utilize GitHub x86 & ARM runners. On the Linux runners we spawn containers. For Windows/MacOS builds, we use their GitHub runner counterparts. We have a few Vanagon projects.
+
+Each project consists of one to multiple components. For example one component of agent-runtime-main is [OpenSSL 3.5](https://github.com/OpenVoxProject/puppet-runtime/blob/main/configs/components/openssl-3.5.rb). The project defines all components and their built order. A project can have different built formats.
+
+| Project | Purpose | Output format | GitHub Repository |
+| ------- | ------- | ------------- | ----------------- |
+| [agent-runtime-main](https://github.com/OpenVoxProject/puppet-runtime/blob/main/configs/projects/agent-runtime-main.rb) | expensive compiles for OpenVox Agent main Branch (currently 9.x) | .tar.gz | [puppet-runtime](https://github.com/OpenVoxProject/puppet-runtime/) |
+| [agent-runtime-8.x](https://github.com/OpenVoxProject/puppet-runtime/blob/main/configs/projects/agent-runtime-8.x.rb) | expensive compiles for OpenVox Agent 8.x Branch | .tar.gz | [puppet-runtime](https://github.com/OpenVoxProject/puppet-runtime/) |
+| [openbolt-runtime](https://github.com/OpenVoxProject/puppet-runtime/blob/main/configs/projects/openbolt-runtime.rb) | expensive compiles for OpenBolt main Branch (currently 9.x) | .tar.gz | [puppet-runtime](https://github.com/OpenVoxProject/puppet-runtime/) |
+| [openvox-agent](https://github.com/OpenVoxProject/openvox/blob/main/packaging/configs/projects/openvox-agent.rb) | Build packages | rpm/deb/msi/dmg | [openvox](https://github.com/OpenVoxProject/openvox/) |
+| [openbolt](https://github.com/OpenVoxProject/openbolt/blob/main/packaging/configs/projects/openbolt.rb) | Build packages | rpm/deb/msi/dmg | [openbolt](https://github.com/OpenVoxProject/openbolt/) |
+
+Vanagon also has [a good readme](https://github.com/OpenVoxProject/vanagon#the-vanagon-project) and [follow-up docs](https://github.com/OpenVoxProject/vanagon/tree/main/docs).
+
+#### Why does the puppet-runtime repo exist?
+
+It compiles all the expensive components, like curl, OpenSSL, Ruby (and some related gems). Some components are used by multiple projects, so it made sense to not maintain them in the openbolt and openvox repos twice, but centralize it in a third repository. Also those dependencies aren't released as often as we release openvox, so we can build the projects in puppet-runtime less often and save CI resources.
+
+#### What about openvox-server & openvoxdb
+
+They use ezbake, a different build tool. But we want to move them to vanagon as well:
+* https://github.com/OpenVoxProject/openvox-server/pull/643
