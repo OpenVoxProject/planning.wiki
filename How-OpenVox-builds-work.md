@@ -1,5 +1,7 @@
 # OpenVox Packaging
 
+**if you want to understand the release pipeline or make a new release for any openvox project, see [OpenVox Release Playbook](https://github.com/OpenVoxProject/planning/wiki/OpenVox-Release-Playbook)**
+
 Every bit used except for the Vox Pupuli OpenVox private key is available in public repos in the `OpenVoxProject` Github org.
 
 Building off of [the work Jeff Clark did to improve Docker support in Vanagon](https://github.com/ospuppet/vanagon), we [added a bunch more things](https://github.com/openvoxproject/vanagon/commit/f439446bfc885bde34da8d3b32f28ab1f72bd6d3) (and more since!) to make building these packages with containers work better. The choice of container images for each platform can be found in the [platform default files](https://github.com/OpenVoxProject/vanagon/tree/main/lib/vanagon/platform/defaults). We also tried to standardize the platform defaults a bit since they've gotten rather divergent over the years. Using containerized builds also allows us to build for different architectures without having to build on a system of that particular architecture.
