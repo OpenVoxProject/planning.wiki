@@ -7,12 +7,14 @@ The flowchart looks like this. Some parts of it are already automated. Read the 
 ```mermaid
 flowchart LR
     A(openfact) -->|Promote openfact gem| B(puppet-runtime)
+    B -->|Update SBOM data| G(openvox-sbom-data)
     A(openfact) -->|Promote openfact gem| C(openvox)
     B --> C
     C --> |Promote openvox gem| D(puppet-runtime)
+    C -->|Update SBOM data| G(openvox-sbom-data)
+    D -->|Update SBOM data| G(openvox-sbom-data)
     C --> |Run acceptance tests| E(acceptance-pipelines)
     E --> |Release packages to mirror| F(openvox-release-infra)
-    
 ```
 
 Latest major release is always built from the code in the main branch. For older releases, matching branches exist (e.g. `8.x` and `7.x`).
@@ -40,15 +42,17 @@ No matter which version you want to release, always execute the GitHub workflows
 
 10. The build creates a PR in [openvox-sbom-tools](https://github.com/OpenVoxProject/openvox-sbom-tools/pulls). Review and merge it.
 
-11. Edit the release notes and add a short summary of the changes, and include a list of open and fixed CVEs. You can use the `vox:sbom:cves` and `vox:sbom:cves_fixed` rake tasks from (openvox-sbom-tools)[https://github.com/OpenVoxProject/openvox-sbom-tools#openvox-sbom-tools] to get the information. If you're unsure how to find this information, ask for help in the [#sig-security](https://voxpupuli.org/connect/) or [#sig-release](https://voxpupuli.org/connect/) channel.
+11. Edit the release notes and add a short summary of the changes, and include a list of open and fixed CVEs. You can use the `vox:sbom:cves` and `vox:sbom:cves_fixed` rake tasks from (openvox-sbom-tools)[https://github.com/OpenVoxProject/openvox-sbom-tools#openvox-sbom-tools] to get the information. If you're unsure how to find this information, ask for help in the [#sig-security](https://voxpupuli.org/connect/) or [#sig-release](https://voxpupuli.org/connect/) channel. (this needs to be automated)
 
 12. Follow the [Sign and Release](#sign-and-release) process below.
 
 13. Make an announcement in the [#announce](https://voxpupuli.org/connect/) channel about the release, including the list of CVEs fixed and a link to the release notes in the GitHub repo.
 
-14. Copy the anouncement into a blog post at [voxpupuli.github.io](https://github.com/voxpupuli/voxpupuli.github.io/tree/master/_posts).
+14. Copy the anouncement into a blog post at [voxpupuli.github.io](https://github.com/voxpupuli/voxpupuli.github.io/tree/master/_posts). (needs to be automated based on github releases)
 
-15. Bump the version in [OpenVoxDB 9.x](https://github.com/openvoxproject/openvoxdb/blob/main/resources/ext/ezbake.conf#L4-L35) or [8.x](https://github.com/openvoxproject/openvoxdb/blob/8.x/resources/ext/ezbake.conf#L4-L37) & [openvox-server 9.x](https://github.com/openvoxproject/openvox-server/blob/main/resources/ext/ezbake.conf#L10-L40) or [8.x](https://github.com/openvoxproject/openvox-server/blob/8.x/resources/ext/ezbake.conf#L10-L40)
+15. Bump the version in [OpenVoxDB 9.x](https://github.com/openvoxproject/openvoxdb/blob/main/resources/ext/ezbake.conf#L4-L35) or [8.x](https://github.com/openvoxproject/openvoxdb/blob/8.x/resources/ext/ezbake.conf#L4-L37) & [openvox-server 9.x](https://github.com/openvoxproject/openvox-server/blob/main/resources/ext/ezbake.conf#L10-L40) or [8.x](https://github.com/openvoxproject/openvox-server/blob/8.x/resources/ext/ezbake.conf#L10-L40) (these steps need to be automated)
+
+16. Promote the openvox release to [puppet-runtime](https://github.com/OpenVoxProject/puppet-runtime/blob/main/configs/components/rubygem-openvox.rb) (this is used as a component for openbolt-runtime-main) (this step needs to be automated)
 
 ### OpenVox Server
 
