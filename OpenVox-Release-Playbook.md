@@ -1,5 +1,18 @@
 ### OpenVox Agent
 
+The flowchart looks like this. Some parts of it are already automated. Read the full section first before starting a release.
+
+```mermaid
+flowchart LR
+    A(openfact) -->|Promote openfact gem| B(puppet-runtime)
+    A(openfact) -->|Promote openfact gem| C(openvox)
+    B --> C
+    C --> |Promote openvox gem| D(puppet-runtime)
+    C --> |Run acceptance tests| E(acceptance-pipelines)
+    E --> |Release packages to mirror| F(openvox-release-infra)
+    
+```
+
 1. Ensure dependency bumps are merged into [puppet-runtime](https://github.com/openvoxproject/puppet-runtime), including running [Update Components](https://github.com/OpenVoxProject/puppet-runtime/actions/workflows/components_update.yml) to bump all the Ruby gems, and manually updating the [other components](https://github.com/OpenVoxProject/puppet-runtime/tree/main/configs/components) such a Ruby, Curl, and OpenSSL to new versions if needed.
 
 2. Run [prepare](https://github.com/OpenVoxProject/puppet-runtime/actions/workflows/prepare_release.yml) -> [release](https://github.com/OpenVoxProject/puppet-runtime/actions/workflows/release.yml) -> [build](https://github.com/OpenVoxProject/puppet-runtime/actions/workflows/build.yml). Build `agent-runtime-main` (OpenVox 9) and/or `agent-runtime-8.x` (OpenVox 8).
