@@ -15,11 +15,16 @@ flowchart LR
     
 ```
 
+Latest major release is always built from the code in the main branch. For older releases, matching branches exist (e.g. `8.x` and `7.x`).
+No matter which version you want to release, always execute the GitHub workflows from the main branch. If required, they have an input parameter for the source code branch.
+
+0. Check if OpenFact [needs a new release](https://github.com/OpenVoxProject/openfact#making-a-release)
+
 1. Ensure dependency bumps are merged into [puppet-runtime](https://github.com/openvoxproject/puppet-runtime), including running [Update Components](https://github.com/OpenVoxProject/puppet-runtime/actions/workflows/components_update.yml) to bump all the Ruby gems, and manually updating the [other components](https://github.com/OpenVoxProject/puppet-runtime/tree/main/configs/components) such a Ruby, Curl, and OpenSSL to new versions if needed.
 
-2. Run [prepare](https://github.com/OpenVoxProject/puppet-runtime/actions/workflows/prepare_release.yml) -> [release](https://github.com/OpenVoxProject/puppet-runtime/actions/workflows/release.yml) -> [build](https://github.com/OpenVoxProject/puppet-runtime/actions/workflows/build.yml). Build `agent-runtime-main` (OpenVox 9) and/or `agent-runtime-8.x` (OpenVox 8).
+2. Run [prepare](https://github.com/OpenVoxProject/puppet-runtime/actions/workflows/prepare_release.yml) -> [release](https://github.com/OpenVoxProject/puppet-runtime/actions/workflows/release.yml). This will automatically build the three vanagon projects and promote them into the openvox and openbolt repos.
 
-3. Use the [promote action](https://github.com/OpenVoxProject/openvox/actions/workflows/promote.yml) to promote the version of puppet-runtime you just built into openvox. Ensure you select the correct target branch to promote into (`main` for OpenVox 9 and `8.x` for OpenVox 8).
+3. Check the openvox repo for the promote PR and merge it.
 
 4. If there is a new version of [OpenFact](https://github.com/OpenVoxProject/openfact/releases) since the last release, use the same promote action to promote that version to the target branch as well.
 
@@ -31,15 +36,19 @@ flowchart LR
 
 8. Run the [Prepare release](https://github.com/OpenVoxProject/openvox/actions/workflows/prepare_release.yml) action, inspect the CHANGELOG in the result PR, and merge the PR.
 
-9. Run the [Release](https://github.com/OpenVoxProject/openvox/actions/workflows/release.yml) action. Previously, this would fail on the step where it tries to bump the version, because we don't do that for this repo. But the release would be cut anyway. I think this is now fixed since the last release where this failed, though. Note: you do not need to run the "Gem Release" action. This will run automatically when the release action tags the repo.
+9. Run the [Release](https://github.com/OpenVoxProject/openvox/actions/workflows/release.yml) action. Previously, this would fail on the step where it tries to bump the version, because we don't do that for this repo. But the release would be cut anyway. I think this is now fixed since the last release where this failed, though. Note: you do not need to run the "Gem Release" action. This will run automatically when the release action tags the repo. The release workflow also automatically builds all packages and uploads them to S3.
 
-10. Edit the release notes and add a short summary of the changes, and include a list of CVEs fixed. You will likely need to look at the changes in puppet-runtime and look at the changelog of each component to find if they include CVEs in order to generate this list. If you're unsure how to find this information, ask for help in the #sig-security channel.
+10. The build creates a PR in [openvox-sbom-tools](https://github.com/OpenVoxProject/openvox-sbom-tools/pulls). Review and merge it.
 
-11. Run the [Build openvox-agent](https://github.com/OpenVoxProject/openvox/actions/workflows/build.yml) action. This builds all of the unsigned packages and uploads them to [the artifacts S3 bucket](https://s3.osuosl.org/openvox-artifacts/index.html#openvox-agent/).
+11. Edit the release notes and add a short summary of the changes, and include a list of open and fixed CVEs. You can use the `vox:sbom:cves` and `vox:sbom:cves_fixed` rake tasks from (openvox-sbom-tools)[https://github.com/OpenVoxProject/openvox-sbom-tools#openvox-sbom-tools] to get the information. If you're unsure how to find this information, ask for help in the [#sig-security](https://voxpupuli.org/connect/) or [#sig-release](https://voxpupuli.org/connect/) channel.
 
 12. Follow the [Sign and Release](#sign-and-release) process below.
 
-13. Make an announcement in the #announce channel about the release, including the list of CVEs fixed and a link to the release notes in the GitHub repo.
+13. Make an announcement in the [#announce](https://voxpupuli.org/connect/) channel about the release, including the list of CVEs fixed and a link to the release notes in the GitHub repo.
+
+14. Copy the anouncement into a blog post at [voxpupuli.github.io](https://github.com/voxpupuli/voxpupuli.github.io/tree/master/_posts).
+
+15. Bump the version in [OpenVoxDB 9.x](https://github.com/openvoxproject/openvoxdb/blob/main/resources/ext/ezbake.conf#L4-L35) or [8.x](https://github.com/openvoxproject/openvoxdb/blob/8.x/resources/ext/ezbake.conf#L4-L37) & [openvox-server 9.x](https://github.com/openvoxproject/openvox-server/blob/main/resources/ext/ezbake.conf#L10-L40) or [8.x](https://github.com/openvoxproject/openvox-server/blob/8.x/resources/ext/ezbake.conf#L10-L40)
 
 ### OpenVox Server
 
