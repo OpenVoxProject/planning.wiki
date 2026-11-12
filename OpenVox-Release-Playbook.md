@@ -24,7 +24,7 @@ No matter which version you want to release, always execute the GitHub workflows
 
 1. Ensure dependency bumps are merged into [puppet-runtime](https://github.com/openvoxproject/puppet-runtime), including running [Update Components](https://github.com/OpenVoxProject/puppet-runtime/actions/workflows/components_update.yml) to bump all the Ruby gems, and manually updating the [other components](https://github.com/OpenVoxProject/puppet-runtime/tree/main/configs/components) such a Ruby, Curl, and OpenSSL to new versions if needed.
 
-2. Run [prepare](https://github.com/OpenVoxProject/puppet-runtime/actions/workflows/prepare_release.yml) -> [release](https://github.com/OpenVoxProject/puppet-runtime/actions/workflows/release.yml). This will automatically build the three vanagon projects and promote them into the openvox and openbolt repos.
+2. Run [prepare](https://github.com/OpenVoxProject/puppet-runtime/actions/workflows/prepare_release.yml) -> merge the PR -> [release](https://github.com/OpenVoxProject/puppet-runtime/actions/workflows/release.yml). This will automatically build the three vanagon projects and promote them into the openvox and openbolt repos.
 
 3. Check the openvox repo for the promote PR and merge it.
 
