@@ -42,7 +42,7 @@ No matter which version you want to release, always execute the GitHub workflows
 
 10. The build creates a PR in [openvox-sbom-tools](https://github.com/OpenVoxProject/openvox-sbom-tools/pulls). Review and merge it.
 
-11. Edit the release notes and add a short summary of the changes, and include a list of open and fixed CVEs. You can use the `vox:sbom:cves` and `vox:sbom:cves_fixed` rake tasks from (openvox-sbom-tools)[https://github.com/OpenVoxProject/openvox-sbom-tools#openvox-sbom-tools] to get the information. If you're unsure how to find this information, ask for help in the [#sig-security](https://voxpupuli.org/connect/) or [#sig-release](https://voxpupuli.org/connect/) channel. (this needs to be automated)
+11. Edit the release notes and add a short summary of the changes, and include a list of open and fixed CVEs. You can use the `vox:sbom:cves` and `vox:sbom:cves_fixed` rake tasks from [openvox-sbom-tools](https://github.com/OpenVoxProject/openvox-sbom-tools#openvox-sbom-tools) to get the information. If you're unsure how to find this information, ask for help in the [#sig-security](https://voxpupuli.org/connect/) or [#sig-release](https://voxpupuli.org/connect/) channel. (this needs to be automated)
 
 12. Follow the [Sign and Release](#sign-and-release) process below.
 
