@@ -15,6 +15,8 @@
 * [[Metrics and tracing overhaul]]
   * [[OpenVox Server Metrics Dependency Architecture]]
   * [[OpenVox Server OpenTelemetry Logging & Tracing for OpenVox Server]]
+* [[Guides]]
+  * [[How to debug Ruby using VS Code]]
 
 
 ### Special Interest Groups [SIG]
