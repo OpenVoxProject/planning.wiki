@@ -1,5 +1,3 @@
-# How to debug Ruby using VS Code
-
 If using VS Code, all you have to do is install the [Ruby LSP extension](https://marketplace.visualstudio.com/items?itemName=Shopify.ruby-lsp) to get the extra features in the editor.
 
 ## Overview
