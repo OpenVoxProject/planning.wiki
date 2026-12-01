@@ -2,6 +2,17 @@
 
 **Release Manager:** [Steven Pritchard](https://github.com/silug)
 
+> ## ✅ OpenVox 9 has shipped — this page is an archive
+>
+> OpenVox 9 went GA on **2026-10-02**: openvox-agent 9.0.0, openvox-server 9.0.1, and openvoxdb 9.0.0. For what actually shipped, see the final release notes:
+>
+> - **[OpenVox 9 release notes](https://docs.openvoxproject.org/openvox/9.x/release_notes.html#openvox-900)**
+> - **[OpenVox Server 9 release notes](https://docs.openvoxproject.org/openvox-server/9.x/release_notes.html#openvox-server-901)**
+> - **[OpenVoxDB 9 release notes](https://docs.openvoxproject.org/openvoxdb/9.x/release_notes.html#openvoxdb-900)**
+> - [OpenFact 6 release notes](https://docs.openvoxproject.org/openfact/6.x/release_notes.html) and the [release announcement](https://voxpupuli.org/blog/2026/10/02/openvox-9-release/)
+>
+> **Everything below this note is a historical record of OpenVox 9 planning** and was last updated before GA (2026-09-29). It is not maintained, and its status sections are out of date. Planning for the next release lives on [[OpenVox 10 Release Planning]].
+
 ## Release Focus
 
 OpenVox 9 is a **platform support catch-up release**, not a feature release. New features belong in 10.x. The Release Manager is responsible for:
