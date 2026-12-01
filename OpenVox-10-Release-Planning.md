@@ -38,6 +38,15 @@ These were reviewed in the OpenVox 9 community discussion (2026-04-14) and resol
 | [`empty()` Numeric compatibility](https://github.com/OpenVoxProject/openvox/issues/346) | `empty(<Numeric>)` currently warns and returns `false`; remove Numeric dispatch and let it fail with a type error. Migration: use explicit checks. | [#392](https://github.com/OpenVoxProject/openvox/pull/392) (draft) | |
 | [`Puppet::Util` environment wrapper helpers](https://github.com/OpenVoxProject/openvox/issues/342) | Remove `get_env`, `get_environment`, `clear_environment`, `set_env`, `merge_environment`; use `ENV` directly or `withenv` for scoped overrides. | [#395](https://github.com/OpenVoxProject/openvox/pull/395) (draft) | Runtime deprecation warnings shipped in OpenVox 9 ([#417](https://github.com/OpenVoxProject/openvox/pull/417), merged 2026-07-04), so the ecosystem gets a full major-release cycle of notice. |
 
+### Other openvox candidates (not reviewed in the 9 cycle)
+
+These were found in the 9-cycle deprecation inventory but never made it into the 2026-04-14 community review, so they have no 9-cycle resolution at all.
+
+| Deprecation | Details | Issue / PR | Notes |
+| --- | --- | --- | --- |
+| `[master]` settings section compatibility | `[master]` is still accepted and mirrored to `[server]` (`ALLOWED_SECTION_NAMES` and the section aliasing in `lib/puppet/settings.rb`; dual write/delete in `lib/puppet/face/config.rb`). It already warns `:master section deprecated in favor of :server section`. Migration: rename `[master]` to `[server]` in `puppet.conf`. | (no issue yet) | Upstream deprecation dates from PUP-10669 (2020). Medium risk for tooling that still writes `[master]`. Only the docs/help wording was handled in 9 ([#348](https://github.com/OpenVoxProject/openvox/pull/348)); the runtime compatibility code was explicitly excluded. |
+| `sha1()` function | Remove `lib/puppet/parser/functions/sha1.rb`. Migration: `sha256()` from stdlib. | Warn first: [#382](https://github.com/OpenVoxProject/openvox/pull/382) (draft) | **Does not warn today**, on `main` or `8.x`. Needs the #382 deprecation warning to ship in a 9.x release before removal can be considered; otherwise removal in 10 would come with no notice. |
+
 ### openfact
 
 Any of these removals is a breaking change, so landing one means an OpenFact 7.0.0 released alongside OpenVox 10 (see [Components in scope](#components-in-scope)).
@@ -46,8 +55,8 @@ Any of these removals is a breaking change, so landing one means an OpenFact 7.0
 | --- | --- | --- | --- |
 | [`Facter::Core::Execution.exec`](https://github.com/OpenVoxProject/openfact/issues/88) | Remove deprecated `exec` method; callers should use `execute` directly (migration: `exec(cmd)` -> `execute(cmd, on_fail: nil)`). | [#113](https://github.com/OpenVoxProject/openfact/pull/113) (draft) | Runtime warnings shipped in OpenVox 9 ([#121](https://github.com/OpenVoxProject/openfact/pull/121), merged 2026-07-13). |
 | [`Facter::Util::Resolution` `exec`/`which` exposure](https://github.com/OpenVoxProject/openfact/issues/89) | Remove deprecated compatibility re-exposure of `which` and `exec` on `Facter::Util::Resolution`; use `Facter::Core::Execution` directly. | [#113](https://github.com/OpenVoxProject/openfact/pull/113) (draft) | Coordinate with #88 (same PR). Warnings shipped in OpenVox 9 ([#121](https://github.com/OpenVoxProject/openfact/pull/121)). |
-| [Legacy timeout aliases in `execute`](https://github.com/OpenVoxProject/openfact/issues/90) | Remove `time_limit` and `limit` as silently-accepted aliases for `timeout`. | (removal PR not yet written) | Phase 1 (warn) shipped in openfact 6.0.0 ([#114](https://github.com/OpenVoxProject/openfact/pull/114), merged 2026-07-13). This is phase 2. **#90 was closed after phase 1, so phase 2 has no open tracking issue.** |
-| [`Resolvable#limit` compatibility bridge](https://github.com/OpenVoxProject/openfact/issues/91) | Remove or privatize `limit` as a historical alias for `timeout` on `LegacyFacter::Core::Resolvable`. | (removal PR not yet written) | Phase 1 (warn) shipped in openfact 6.0.0 ([#115](https://github.com/OpenVoxProject/openfact/pull/115), merged 2026-07-31). This is phase 2. **#91 was closed after phase 1, so phase 2 has no open tracking issue.** |
+| [Legacy timeout aliases in `execute`](https://github.com/OpenVoxProject/openfact/issues/272) | Remove `time_limit` and `limit` as aliases for `timeout`. | (removal PR not yet written) | Phase 2 of [#90](https://github.com/OpenVoxProject/openfact/issues/90); phase 1 (warn) shipped in openfact 6.0.0 ([#114](https://github.com/OpenVoxProject/openfact/pull/114), merged 2026-07-13). Open question in #272: once removed, the aliases would be silently ignored (no timeout at all) unless they raise an error instead. |
+| [`Resolvable#limit` compatibility bridge](https://github.com/OpenVoxProject/openfact/issues/273) | Remove or privatize `limit` as a historical alias for `timeout` on `LegacyFacter::Core::Resolvable`. | (removal PR not yet written) | Phase 2 of [#91](https://github.com/OpenVoxProject/openfact/issues/91); phase 1 (warn) shipped in openfact 6.0.0 ([#115](https://github.com/OpenVoxProject/openfact/pull/115), merged 2026-07-31). Nothing in openfact's `lib/` calls it, so #273 proposes plain removal. Can share a PR with #272. |
 
 ## OpenBolt
 
