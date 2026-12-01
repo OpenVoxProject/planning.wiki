@@ -2,13 +2,23 @@
 
 > ## ⚠️ Tentative — nothing on this page is decided
 >
-> This page is a **landing zone for future planning**, not a commitment. OpenVox 9 is still in beta; the OpenVox 10 cycle has not opened, has **no Release Manager, no timeline, and no confirmed scope**. Everything below is a candidate list carried forward from OpenVox 9 planning or collected from community requests. Every item — including the "scheduled" deprecation removals — should be **re-confirmed by community discussion when the 10 cycle actually opens**. Decisions recorded on the [[OpenVox 9 Release Planning]] page reflect the 9 cycle only.
+> This page is a **landing zone for future planning**, not a commitment. OpenVox 9 shipped on 2026-10-02 (see [[OpenVox 9 Release Planning]] for the archive and release-note links); the OpenVox 10 cycle has not opened, has **no Release Manager, no timeline, and no confirmed scope**. Everything below is a candidate list carried forward from OpenVox 9 planning or collected from community requests. Every item — including the "scheduled" deprecation removals — should be **re-confirmed by community discussion when the 10 cycle actually opens**. Decisions recorded on the [[OpenVox 9 Release Planning]] page reflect the 9 cycle only.
 >
 > Want something considered for OpenVox 10? File an issue in the relevant repo and add a link here.
 
 ## Release focus (expected, not decided)
 
 OpenVox 9 was deliberately a platform-support catch-up release. The working assumption is that **new features return in 10.x**, alongside the deprecation removals that were deferred out of 9 after their warnings shipped.
+
+## Components in scope
+
+OpenVox 10 planning covers the whole OpenVox family, **including OpenFact and OpenBolt**:
+
+| Component | Versioning | What it means for 10 |
+| --- | --- | --- |
+| openvox (agent), openvox-server, openvoxdb | OpenVox major version | Ship as 10.x. |
+| **OpenBolt** | **Matches OpenVox.** OpenBolt went from 5.6.0 straight to [9.0.0](https://github.com/OpenVoxProject/openbolt/releases/tag/9.0.0) (2026-11-11), built on OpenVox 9; there are no OpenBolt 6–8 releases. Current: [9.1.0](https://github.com/OpenVoxProject/openbolt/releases/tag/9.1.0). | OpenBolt 10 is built on OpenVox 10 (the gem currently depends on `openvox ~> 9.0`). See [OpenBolt](#openbolt) below. |
+| **OpenFact** | **Its own schedule.** 5.x pairs with OpenVox 8 and 6.x with OpenVox 9 (current: 6.2.3). OpenFact is not renumbered to match. | Minor and patch releases continue independently. **If OpenVox 10 needs breaking OpenFact changes, they ship in a new OpenFact major (7.0.0) released in sync with OpenVox 10.** The deferred openfact removals below are breaking, so landing any of them implies that synced major. |
 
 ---
 
@@ -30,12 +40,24 @@ These were reviewed in the OpenVox 9 community discussion (2026-04-14) and resol
 
 ### openfact
 
+Any of these removals is a breaking change, so landing one means an OpenFact 7.0.0 released alongside OpenVox 10 (see [Components in scope](#components-in-scope)).
+
 | Deprecation | Details | PR | Notes |
 | --- | --- | --- | --- |
 | [`Facter::Core::Execution.exec`](https://github.com/OpenVoxProject/openfact/issues/88) | Remove deprecated `exec` method; callers should use `execute` directly (migration: `exec(cmd)` -> `execute(cmd, on_fail: nil)`). | [#113](https://github.com/OpenVoxProject/openfact/pull/113) (draft) | Runtime warnings shipped in OpenVox 9 ([#121](https://github.com/OpenVoxProject/openfact/pull/121), merged 2026-07-13). |
 | [`Facter::Util::Resolution` `exec`/`which` exposure](https://github.com/OpenVoxProject/openfact/issues/89) | Remove deprecated compatibility re-exposure of `which` and `exec` on `Facter::Util::Resolution`; use `Facter::Core::Execution` directly. | [#113](https://github.com/OpenVoxProject/openfact/pull/113) (draft) | Coordinate with #88 (same PR). Warnings shipped in OpenVox 9 ([#121](https://github.com/OpenVoxProject/openfact/pull/121)). |
-| [Legacy timeout aliases in `execute`](https://github.com/OpenVoxProject/openfact/issues/90) | Remove `time_limit` and `limit` as silently-accepted aliases for `timeout`. | (removal PR not yet written) | Phase 1 (warn) shipped in OpenVox 9 ([#114](https://github.com/OpenVoxProject/openfact/pull/114), merged 2026-07-13). This is phase 2. |
-| [`Resolvable#limit` compatibility bridge](https://github.com/OpenVoxProject/openfact/issues/91) | Remove or privatize `limit` as a historical alias for `timeout` on `LegacyFacter::Core::Resolvable`. | (removal PR not yet written) | Phase 1 (warn) is in OpenVox 9 planning ([#115](https://github.com/OpenVoxProject/openfact/pull/115)). This is phase 2. |
+| [Legacy timeout aliases in `execute`](https://github.com/OpenVoxProject/openfact/issues/90) | Remove `time_limit` and `limit` as silently-accepted aliases for `timeout`. | (removal PR not yet written) | Phase 1 (warn) shipped in openfact 6.0.0 ([#114](https://github.com/OpenVoxProject/openfact/pull/114), merged 2026-07-13). This is phase 2. **#90 was closed after phase 1, so phase 2 has no open tracking issue.** |
+| [`Resolvable#limit` compatibility bridge](https://github.com/OpenVoxProject/openfact/issues/91) | Remove or privatize `limit` as a historical alias for `timeout` on `LegacyFacter::Core::Resolvable`. | (removal PR not yet written) | Phase 1 (warn) shipped in openfact 6.0.0 ([#115](https://github.com/OpenVoxProject/openfact/pull/115), merged 2026-07-31). This is phase 2. **#91 was closed after phase 1, so phase 2 has no open tracking issue.** |
+
+## OpenBolt
+
+OpenBolt now shares the OpenVox major version, so its next major is OpenBolt 10, built on OpenVox 10. No OpenBolt deprecation removals have been inventoried yet. Known carry-over items:
+
+| Item | Notes |
+| --- | --- |
+| Gem refresh deferred from 9 | Deferred from the OpenVox 9 dependency work: `rubyzip` 3.x (needs a `winrm-fs` update or replacement), `ruby_smb` 3.x, `faraday-follow_redirects` 0.5 (needs a `puppet_forge` update), `connection_pool` 3.x (behavior change). As of 9.1.0 the gemspec still pins `ruby_smb ~> 1.0` and `winrm-fs ~> 1.3`. See the dependency inventory on [[OpenVox 9 Release Planning]]. |
+| [openbolt#30](https://github.com/OpenVoxProject/openbolt/issues/30) | Deal with the `json` gem's deprecation of silently accepting duplicate keys when parsing. |
+| OpenVox 10 language changes | OpenBolt compiles plans and `apply` blocks with the bundled OpenVox, so OpenVox 10 removals (for example the `hiera*` functions or `empty()` on Numeric, if accepted) reach OpenBolt users too and belong in OpenBolt 10's upgrade notes. |
 
 ## Blocked — do not remove without new prerequisites
 
@@ -84,5 +106,4 @@ OpenVox 9 deliberately deferred features; this is where they start queueing. **N
 
 - **Server implementation language.** The recurring discussion about moving openvox-server/openvoxdb components from Clojure toward Ruby. The Clojure-code deprecation cleanups **rejected for 9** (see "Parked Clojure-code deprecations" above) are parked behind this conversation.
 - **r10k maintenance debt.** r10k is unmaintained and pins `jwt` and `fast_gettext` (and friends) in puppet-runtime. A decision is needed: adopt, replace, or vendor around it.
-- **openbolt gem refresh.** Deferred from 9: `rubyzip` 3.x (needs `winrm-fs` update or replacement), `ruby_smb` 3.x, `faraday-follow_redirects` 0.5 (needs `puppet_forge` update), `connection_pool` 3.x (behavior change). See the dependency inventory on [[OpenVox 9 Release Planning]].
 - **Ruby support floor.** OpenVox 9 keeps the gem floor at Ruby 3.2 for 8.x-agent pluginsync compatibility. When 8.x agents leave support, 10 can raise the floor.
