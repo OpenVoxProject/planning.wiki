@@ -13,3 +13,4 @@ All potential alternatives for dropwizard 3
 
 * [[OpenVox Server Metrics Dependency Architecture]]
 * [[OpenVox Server OpenTelemetry Logging & Tracing for OpenVox Server]]
+* OpenVox 10 tracking issue: [planning#87](https://github.com/OpenVoxProject/planning/issues/87)
